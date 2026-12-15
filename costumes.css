@@ -160,3 +160,11 @@
  }
  .costumes-page footer.seo-footer .seo-footer-geography{flex:1}
 }
+
+/* One responsive image resource per screen, keeping the original CTA overlay. */
+.costumes-page .costumes-photo-cta .costumes-cta-media{
+  position:absolute;inset:0;z-index:-2;display:block;width:100%;height:100%;
+}
+.costumes-page .costumes-photo-cta .costumes-cta-media .end-cta-photo{
+  z-index:0!important;
+}
