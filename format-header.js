@@ -155,3 +155,13 @@ document.addEventListener('DOMContentLoaded',()=>{
       link.addEventListener('click',()=>{const menu=header.querySelector('.mobile-menu');if(menu)menu.open=false;});
   }
 });
+
+
+/* Costume catalog navigation and homepage preview. */
+(()=>{
+ if(document.querySelector('script[src^="/costumes-entry.js"]'))return;
+ const script=document.createElement('script');
+ script.src='/costumes-entry.js?v=20261215';
+ script.dataset.costumesEntry='1';
+ document.head.appendChild(script);
+})();
