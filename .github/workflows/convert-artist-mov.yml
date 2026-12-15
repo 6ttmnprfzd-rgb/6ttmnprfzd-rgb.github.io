@@ -75,6 +75,38 @@ jobs:
               failed.append((slug,str(e)))
               print("FAILED",slug,str(e),flush=True)
               if dest.exists() and not dest.stat().st_size:dest.unlink()
+          # Publish the already uploaded Mikromag revision without replacing other artists.
+          source=Path("images/Welcirc_Micro_Revised.mov")
+          destination=Path("videos/Welcirc_Micro_Revised-browser.mp4")
+          if source.is_file() and data.get("mikromag",{}).get("video")!=destination.as_posix():
+            try:
+              destination.parent.mkdir(parents=True,exist_ok=True)
+              cmd=[exe,"-nostdin","-hide_banner","-loglevel","error","-y",
+                "-i",str(source),"-map","0:v:0","-map","0:a:0?",
+                "-vf","scale=720:-2","-c:v","libx264","-preset","veryfast",
+                "-crf","26","-pix_fmt","yuv420p","-c:a","aac","-b:a","112k",
+                "-movflags","+faststart","-threads","2",str(destination)]
+              subprocess.run(cmd,check=True,timeout=500)
+              if not (10000<destination.stat().st_size<75000000):
+                raise ValueError("Invalid converted file size")
+              page=Path("mikromag/index.html")
+              html=page.read_text(encoding="utf-8")
+              if 'data-artist-slug="mikromag"' not in html:
+                raise ValueError("Wrong artist page")
+              if not re.search(r'<source\b[^>]*>',html,re.I):
+                raise ValueError("No media source in Mikromag page")
+              new=destination.as_posix()
+              html=re.sub(r'(data-video=")[^"]+(")',lambda m:m.group(1)+new+m.group(2),html,count=1)
+              html=re.sub(r'(<source\s+src=")[^"]+("[^>]*>)',
+                lambda m:m.group(1)+"/"+new+'" type="video/mp4">',html,count=1,flags=re.I)
+              page.write_text(html,encoding="utf-8")
+              data["mikromag"]["video"]=new
+              converted.append("mikromag")
+              print("OK mikromag",new,destination.stat().st_size,flush=True)
+            except Exception as e:
+              failed.append(("mikromag",str(e)))
+              print("FAILED mikromag",str(e),flush=True)
+              if destination.exists() and not destination.stat().st_size: destination.unlink()
           if converted:
             path.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print("CONVERTED:",",".join(converted),flush=True)
