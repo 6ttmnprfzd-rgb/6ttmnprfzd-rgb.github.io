@@ -105,3 +105,58 @@
  .costume-card-arrow{width:23px;height:23px}
  .costume-card-arrow svg{width:19px;height:19px}
 }
+
+/* Finale: reuse the existing format-page CTA and footer, with a provided artist photo. */
+.costumes-page section.end-cta.format-end-cta.costumes-photo-cta{
+  min-height:clamp(530px,55vw,660px)!important;
+  margin-top:0!important;
+  background:#161319!important;
+}
+.costumes-page .costumes-photo-cta .end-cta-photo{object-position:center 55%}
+.costumes-page .costumes-photo-cta::before{
+  background:linear-gradient(90deg,rgba(13,11,16,.91) 0%,rgba(13,11,16,.79) 36%,rgba(13,11,16,.2) 85%)!important;
+}
+.costumes-page .costumes-photo-cta h2{color:#fff!important}
+.costumes-page .costumes-photo-cta .end-cta-contacts a{
+  display:inline-flex;align-items:center;gap:8px;
+  color:#fff!important;text-decoration:none;
+}
+.costumes-page .costumes-photo-cta .end-cta-contacts svg{width:17px;height:17px;flex-shrink:0}
+.costumes-page .costumes-photo-cta .end-cta-contacts a:first-child svg{color:#ff4562}
+.costumes-page .costumes-photo-cta .cta{color:#fff!important;text-decoration:none;border-radius:15px;min-height:56px}
+.costumes-page .costumes-photo-cta .cta .seo-arrow{width:20px;height:20px;flex:none}
+.costumes-page footer.seo-footer{background:#fff;margin:0;padding:17px clamp(16px,3vw,26px)!important;gap:18px}
+.costumes-page footer.seo-footer .seo-footer-geography{text-align:right;align-items:flex-end}
+.costumes-page footer.seo-footer .seo-footer-contact .seo-arrow{width:19px;height:19px;color:#242126}
+@media(max-width:760px){
+ .costumes-page section.end-cta.format-end-cta.costumes-photo-cta{
+  min-height:clamp(690px,166vw,780px)!important;
+  align-items:flex-start!important;
+ }
+ .costumes-page .costumes-photo-cta .end-cta-photo{
+  object-position:center 54%!important;
+ }
+ .costumes-page .costumes-photo-cta::before{
+  background:linear-gradient(180deg,
+    rgba(11,9,14,.96) 0%,
+    rgba(11,9,14,.89) 31%,
+    rgba(11,9,14,.58) 57%,
+    rgba(11,9,14,.13) 100%)!important;
+ }
+ .costumes-page section.end-cta.format-end-cta.costumes-photo-cta .inner{
+  align-self:flex-start!important;padding-top:58px!important;padding-bottom:24px!important;
+ }
+ .costumes-page .costumes-photo-cta h2{
+  font-size:clamp(35px,8.5vw,47px)!important;
+  line-height:1!important;letter-spacing:-.05em;
+ }
+ .costumes-page .costumes-photo-cta .end-cta-description{font-size:15px!important;max-width:520px}
+ .costumes-page .costumes-photo-cta .cta{min-height:56px!important;padding:17px 22px!important}
+ .costumes-page .costumes-photo-cta .end-cta-contacts{gap:10px 20px;margin-top:24px}
+ .costumes-page .costumes-photo-cta .end-cta-contacts a{font-size:12px}
+ .costumes-page footer.seo-footer{
+   display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;
+   padding:16px 8px 19px!important;gap:8px;
+ }
+ .costumes-page footer.seo-footer .seo-footer-geography{flex:1}
+}
