@@ -136,3 +136,22 @@
   }
  });
 })();
+
+/* Costume catalog: visible navigation link on desktop and phone. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const header=document.querySelector('header.top');
+  if(!header)return;
+  for(const nav of header.querySelectorAll('nav.links, nav.mobile-menu-panel')){
+    if(nav.querySelector('a[href="/kostyumy/"]'))continue;
+    const link=document.createElement('a');
+    link.href='/kostyumy/';
+    link.textContent='Костюмы';
+    const genres=nav.querySelector('a[href="#genres"],a[href="/#genres"]');
+    const gallery=nav.querySelector('a[href="#gallery"],a[href="/#gallery"]');
+    if(genres)genres.after(link);
+    else if(gallery)gallery.before(link);
+    else nav.appendChild(link);
+    if(nav.classList.contains('mobile-menu-panel'))
+      link.addEventListener('click',()=>{const menu=header.querySelector('.mobile-menu');if(menu)menu.open=false;});
+  }
+});
