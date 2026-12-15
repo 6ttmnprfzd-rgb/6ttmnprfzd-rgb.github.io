@@ -77,6 +77,117 @@ function ready(){
     const title=typeof item?.title==='string'?item.title.trim():'';
     return full&&thumbnail&&title?{title,full,src:thumbnail}:null;
   }).filter(Boolean).slice(0,100);
+
+  // Home-only catalogue: keep the canonical page as a real link, but open
+  // a native modal for ordinary taps. Both views use the same CMS items.
+  let catalogItems=[],selected=-1,previousFocus=null,previousOverflow='',catalogScroll=0;
+  const dialog=document.createElement('dialog');
+  dialog.id='costumes-catalog-dialog';
+  dialog.setAttribute('aria-labelledby','costumes-catalog-title');
+  dialog.innerHTML='<div class="cc-head"><div class="cc-heading"><div class="cc-kicker">НОГИ в РУКИ / КОСТЮМЫ</div><h2 id="costumes-catalog-title">КОСТЮМЫ И ОБРАЗЫ</h2></div><button class="cc-close" type="button" aria-label="Закрыть костюмы">×</button></div>'
+    +'<div class="cc-grid"></div><div class="cc-view" hidden><button class="cc-back" type="button">← Все костюмы</button><div class="cc-stage"><button class="cc-prev" type="button" aria-label="Предыдущий костюм">‹</button><img alt=""><button class="cc-next" type="button" aria-label="Следующий костюм">›</button></div><div class="cc-count" aria-live="polite"></div></div>';
+  document.body.appendChild(dialog);
+  const css=document.createElement('style');
+  css.textContent=`
+#costumes-catalog-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(1150px,calc(100% - 40px));max-width:none;max-height:94dvh;padding:clamp(20px,3vw,38px);overflow:auto;overscroll-behavior:contain;color:#fff;background:rgba(20,20,25,.82);border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:0 28px 85px #0006,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filter:blur(12px) saturate(115%);font-family:Arial,Helvetica,sans-serif}
+#costumes-catalog-dialog:not([open]){display:none!important}
+#costumes-catalog-dialog::backdrop{background:rgba(13,12,15,.43);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#costumes-catalog-dialog [hidden]{display:none!important}
+#costumes-catalog-dialog .cc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+#costumes-catalog-dialog .cc-kicker{color:#ff6078;font-size:11px;font-weight:800;letter-spacing:.1em}
+#costumes-catalog-dialog h2{color:#fff;font-size:clamp(27px,4vw,46px);line-height:1.05;letter-spacing:-.045em;margin:12px 0 0;font-weight:900}
+#costumes-catalog-dialog button{cursor:pointer;font-family:inherit}
+#costumes-catalog-dialog .cc-close{position:sticky;top:0;flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #ffffffd1;background:rgba(250,248,249,.93);color:#161419;font-size:28px;line-height:1;box-shadow:0 8px 25px #0003}
+#costumes-catalog-dialog .cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+#costumes-catalog-dialog .cc-card{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#f7f0ec}
+#costumes-catalog-dialog .cc-card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
+#costumes-catalog-dialog .cc-back{color:#fff;background:transparent;border:1px solid #ffffff50;border-radius:30px;padding:10px 15px;font-size:13px;font-weight:800;margin:0 0 12px}
+#costumes-catalog-dialog .cc-stage{display:flex;justify-content:center;align-items:center;gap:8px;position:relative}
+#costumes-catalog-dialog .cc-stage img{display:block;max-width:100%;max-height:67dvh;width:auto;height:auto;object-fit:contain;border-radius:10px}
+#costumes-catalog-dialog .cc-prev,#costumes-catalog-dialog .cc-next{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;display:grid;place-items:center;border:1px solid #ffffff50;border-radius:50%;background:#19191de6;color:#fff;font-size:28px;line-height:1;padding:0}
+#costumes-catalog-dialog .cc-prev{left:0}#costumes-catalog-dialog .cc-next{right:0}
+#costumes-catalog-dialog .cc-count{text-align:center;color:#fff;font-size:12px;margin-top:12px}
+#costumes-catalog-dialog button:focus-visible{outline:2px solid #ff6078;outline-offset:3px}
+html:has(#costumes-catalog-dialog[open]) .club-pointer{display:none!important}
+@media(max-width:650px){#costumes-catalog-dialog{inset:auto 0 0;margin:0;width:100%;max-height:92dvh;border-radius:19px 19px 0 0;padding:23px 16px 30px;padding-bottom:max(30px,env(safe-area-inset-bottom))}#costumes-catalog-dialog .cc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#costumes-catalog-dialog .cc-head{margin-bottom:18px}#costumes-catalog-dialog .cc-stage img{max-height:65dvh}}
+`;
+  document.head.appendChild(css);
+  const catalogGrid=dialog.querySelector('.cc-grid'),view=dialog.querySelector('.cc-view');
+  const viewImage=view.querySelector('img'),closeButton=dialog.querySelector('.cc-close');
+  function renderCatalog(){
+    const fragment=document.createDocumentFragment();
+    catalogItems.forEach((item,i)=>{
+      const button=document.createElement('button');
+      button.type='button';button.className='cc-card';
+      button.setAttribute('aria-label','Увеличить: '+item.title);
+      const img=document.createElement('img');img.src=item.src;img.alt=item.title;
+      img.width=380;img.height=676;img.loading=i<4?'eager':'lazy';img.decoding='async';
+      if(item.src!==item.full)img.addEventListener('error',()=>{img.src=item.full},{once:true});
+      button.appendChild(img);button.addEventListener('click',()=>showCostume(i));
+      fragment.appendChild(button);
+    });
+    catalogGrid.replaceChildren(fragment);
+  }
+  function showCostume(i){
+    if(!catalogItems.length)return;
+    if(selected===-1)catalogScroll=dialog.scrollTop;
+    selected=(i+catalogItems.length)%catalogItems.length;
+    const item=catalogItems[selected];
+    catalogGrid.hidden=true;view.hidden=false;
+    viewImage.src=item.full;viewImage.alt=item.title;
+    view.querySelector('.cc-count').textContent=(selected+1)+' / '+catalogItems.length;
+    dialog.scrollTop=0;
+  }
+  function showCatalog(){
+    const old=selected;selected=-1;view.hidden=true;catalogGrid.hidden=false;
+    viewImage.removeAttribute('src');dialog.scrollTop=catalogScroll;
+    if(old>=0)catalogGrid.children[old]?.focus({preventScroll:true});
+  }
+  function openCatalog(event,index=-1){
+    if(event&&(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey))return;
+    if(typeof dialog.showModal!=='function'||!catalogItems.length)return;
+    if(event)event.preventDefault();
+    if(dialog.open)return;
+    previousFocus=event?.currentTarget||document.activeElement;
+    previousOverflow=document.documentElement.style.overflow;
+    document.querySelectorAll('details.mobile-menu[open]').forEach(menu=>menu.open=false);
+    catalogScroll=0;selected=-1;view.hidden=true;catalogGrid.hidden=false;
+    renderCatalog();
+    dialog.showModal();document.documentElement.style.overflow='hidden';dialog.scrollTop=0;
+    if(index>=0)showCostume(index);
+    closeButton.focus({preventScroll:true});
+  }
+  closeButton.addEventListener('click',()=>dialog.close());
+  dialog.addEventListener('click',event=>{
+    if(event.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();
+  });
+  dialog.addEventListener('close',()=>{
+    document.documentElement.style.overflow=previousOverflow;
+    viewImage.removeAttribute('src');
+    if(previousFocus?.closest('details.mobile-menu'))previousFocus=header?.querySelector('.mobile-menu > summary');
+    previousFocus?.focus({preventScroll:true});
+    previousFocus=null;selected=-1;
+  });
+  view.querySelector('.cc-back').addEventListener('click',showCatalog);
+  view.querySelector('.cc-prev').addEventListener('click',()=>showCostume(selected-1));
+  view.querySelector('.cc-next').addEventListener('click',()=>showCostume(selected+1));
+  dialog.addEventListener('keydown',event=>{
+    if(selected<0)return;
+    if(event.key==='ArrowLeft'){event.preventDefault();showCostume(selected-1)}
+    if(event.key==='ArrowRight'){event.preventDefault();showCostume(selected+1)}
+  });
+  let touchStart=null;
+  viewImage.addEventListener('touchstart',event=>{touchStart=event.touches[0]?.clientX??null},{passive:true});
+  viewImage.addEventListener('touchend',event=>{
+    if(touchStart===null||selected<0)return;
+    const delta=event.changedTouches[0].clientX-touchStart;touchStart=null;
+    if(Math.abs(delta)>50)showCostume(selected+(delta<0?1:-1));
+  },{passive:true});
+  section.querySelector('.costumes-preview-all').addEventListener('click',event=>openCatalog(event));
+  header?.querySelectorAll('a[href="/kostyumy/"]').forEach(link=>link.addEventListener('click',event=>openCatalog(event)));
+
   function updateControls(){
     const total=grid.scrollWidth,visible=grid.clientWidth;
     const max=Math.max(0,total-visible);
@@ -116,6 +227,8 @@ function ready(){
     const nextSignature=JSON.stringify(items);
     if(signature===nextSignature)return;
     signature=nextSignature;
+    catalogItems=items;
+    if(dialog.open&&selected===-1)renderCatalog();
     const fragment=document.createDocumentFragment();
     items.forEach((item,i)=>{
       const link=document.createElement('a');
@@ -132,6 +245,7 @@ function ready(){
         },{once:true});
       }
       link.append(img);
+      link.addEventListener('click',event=>openCatalog(event,i));
       fragment.append(link);
     });
     grid.replaceChildren(fragment);
