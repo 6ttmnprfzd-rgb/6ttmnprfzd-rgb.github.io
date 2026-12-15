@@ -1573,10 +1573,3 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.head.appendChild(script);
 })();
 
-/* Load the costume catalog preview on the homepage. */
-document.addEventListener('DOMContentLoaded',()=>{
- if(!document.getElementById('gallery')||document.querySelector('script[src="/costumes-entry.js"]'))return;
- const script=document.createElement('script');
- script.src='/costumes-entry.js';
- document.head.appendChild(script);
-});
