@@ -131,12 +131,7 @@ function ready(){
           if(img.getAttribute('src')!==item.full)img.src=item.full;
         },{once:true});
       }
-      const caption=document.createElement('span');
-      const number=document.createElement('span');
-      number.textContent=String(i+1).padStart(2,'0');
-      const label=document.createElement('strong');label.textContent=item.title;
-      caption.append(number,label);
-      link.append(img,caption);
+      link.append(img);
       fragment.append(link);
     });
     grid.replaceChildren(fragment);
