@@ -1,0 +1,80 @@
+
+/* Costume catalog: same ivory/black/red language as the main website. */
+.costumes-page{background:#faf9f6;color:#111114}
+.costumes-page .container{max-width:1240px;margin:0 auto;padding-left:clamp(17px,4vw,36px);padding-right:clamp(17px,4vw,36px)}
+.costumes-page .site-head{z-index:101}
+.costumes-page .links a[aria-current="page"],.costumes-page .mobile-menu-panel a[aria-current="page"]{color:#ed082c}
+.costumes-intro{padding:clamp(54px,7vw,98px) 0 28px;background:#faf9f6}
+.costumes-kicker{display:flex;align-items:center;gap:12px;margin:0 0 23px;color:#686569;font:800 11px/1.35 Arial,sans-serif;letter-spacing:.14em}
+.costumes-dashes{color:#ed082c;font-size:27px;font-weight:900;letter-spacing:-.25em;padding-right:8px;transform:skew(-12deg)}
+.costumes-intro-content{display:flex;justify-content:space-between;align-items:end;gap:36px}
+.costumes-intro h1{font-family:Arial,Helvetica,sans-serif;font-size:clamp(48px,8.5vw,116px);font-weight:1000;line-height:.89;letter-spacing:-.075em;margin:0;text-transform:uppercase}
+.costumes-intro h1 span{color:#e40022}
+.costumes-intro-content>p{max-width:310px;line-height:1.55;font-size:15px;color:#55515a;margin:0 0 8px}
+.costumes-intro-meta{display:flex;justify-content:space-between;align-items:center;border-top:1px solid #dcd7d2;margin-top:35px;padding-top:16px;color:#66616a;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:800}
+.costumes-collection{padding:24px 0 95px}
+.costumes-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;row-gap:36px}
+.costume-card{display:block;color:inherit;text-decoration:none;min-width:0}
+.costume-card-visual{display:block;position:relative;overflow:hidden;background:#f3eeea;border-radius:4px;aspect-ratio:9/16;box-shadow:0 10px 24px rgba(28,18,22,.035)}
+.costume-card-visual img{display:block;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
+.costume-card:hover .costume-card-visual img{transform:scale(1.018)}
+.costume-card-caption{display:flex;align-items:center;gap:10px;padding:14px 0 0;min-width:0;border-top:1px solid #dbd5d0;margin-top:12px}
+.costume-card-caption>span:first-child{color:#df0828;font-size:11px;font-weight:900}
+.costume-card-caption strong{flex:1;min-width:0;font:800 clamp(12px,1.3vw,15px)/1.25 Arial,sans-serif;text-transform:uppercase;letter-spacing:-.02em}
+.costume-card-arrow{font-size:22px;line-height:1;color:#e40022}
+.costume-card:focus-visible{outline:2px solid #ed082c;outline-offset:6px;border-radius:3px}
+.costumes-outro{padding:64px 0 76px;background:#151419;color:#fff}
+.costumes-outro-inner{display:flex;justify-content:space-between;gap:32px;align-items:end}
+.costumes-outro-kicker{display:block;font-size:11px;font-weight:800;color:#ed6377;letter-spacing:.1em;margin-bottom:22px}
+.costumes-outro h2{font-size:clamp(32px,5vw,65px);letter-spacing:-.06em;line-height:.99;margin:0 0 18px;font-weight:1000}
+.costumes-outro h2 span{color:#ff254a}
+.costumes-outro p{max-width:500px;line-height:1.55;color:#c6c2c9;font-size:15px;margin:0}
+.costumes-action{display:inline-flex;justify-content:center;align-items:center;gap:16px;padding:18px 22px;background:#ed082c;color:#fff;border-radius:45px;font-size:12px;font-weight:900;text-transform:uppercase;white-space:nowrap;transition:background .2s}
+.costumes-action:hover{background:#c60022}
+.costumes-action span{font-size:18px}
+.costumes-footer{background:#faf9f6;padding:25px 0;color:#242126}
+.costumes-footer-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.costumes-footer-logo{font-style:italic;letter-spacing:-.04em;font-weight:900;font-size:19px;color:#111}
+.costumes-footer-logo span{color:#ed082c;letter-spacing:-.2em;margin-right:8px}
+.costumes-footer p{color:#615e62;font-size:12px;margin:0}
+.costumes-footer a:last-child{font-size:12px;font-weight:800}
+.costume-lightbox{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgba(15,14,18,.96);color:white;overscroll-behavior:contain}
+.costume-lightbox::backdrop{background:rgba(8,7,9,.88);backdrop-filter:blur(7px)}
+.costume-lightbox:not([open]){display:none}
+.costume-viewer{height:100%;min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-width:1180px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) clamp(11px,3vw,22px) calc(12px + env(safe-area-inset-bottom,0px))}
+.costume-viewer-top,.costume-viewer-bottom{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:45px}
+.costume-viewer-brand{font-weight:800;font-size:10px;letter-spacing:.1em;color:#cbc7cd}
+.costume-viewer-close{display:grid;place-items:center;width:44px;height:44px;padding:0;border-radius:50%;border:1px solid #ffffff50;background:#ffffff17;color:#fff;font-size:27px;cursor:pointer}
+.costume-viewer-stage{display:flex;justify-content:center;align-items:center;position:relative;min-height:0}
+.costume-viewer-stage img{width:auto;height:auto;max-width:min(100%,720px);max-height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.costume-viewer-prev,.costume-viewer-next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;border:1px solid #ffffff4a;background:#202025c9;color:#fff;border-radius:50%;width:43px;height:43px;font:400 29px/1 Arial,sans-serif;display:grid;place-items:center;cursor:pointer}
+.costume-viewer-prev{left:0}.costume-viewer-next{right:0}
+.costume-viewer-bottom strong{font:800 13px/1.3 Arial,sans-serif;text-transform:uppercase}
+.costume-viewer-count{color:#bbb7bc;font-size:12px;white-space:nowrap}
+@media(max-width:850px){
+ .costumes-intro-content{display:block}
+ .costumes-intro-content>p{margin-top:24px;max-width:460px}
+ .costumes-grid{gap:12px}
+ .costumes-outro-inner{display:block}
+ .costumes-action{margin-top:24px}
+}
+@media(max-width:650px){
+ .costumes-intro{padding:42px 0 13px}
+ .costumes-kicker{font-size:9px;margin-bottom:20px}
+ .costumes-intro h1{font-size:clamp(47px,12vw,76px)}
+ .costumes-intro-content>p{font-size:13px;line-height:1.5;margin-top:19px}
+ .costumes-intro-meta{margin-top:24px;padding-top:12px;font-size:10px}
+ .costumes-collection{padding:15px 0 55px}
+ .costumes-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 10px}
+ .costume-card-caption{gap:5px;margin-top:8px;padding-top:9px}
+ .costume-card-caption>span:first-child{font-size:10px}
+ .costume-card-caption strong{font-size:10px}
+ .costume-card-arrow{font-size:15px}
+ .costumes-outro{padding:43px 0 49px}
+ .costumes-outro p{font-size:14px}
+ .costumes-footer-inner{display:flex;flex-wrap:wrap}
+ .costumes-footer p{order:3;flex:0 0 100%;font-size:11px}
+ .costume-viewer-stage img{max-width:100%;max-height:100%}
+ .costume-viewer-prev,.costume-viewer-next{top:auto;bottom:2px;transform:none;width:39px;height:39px}
+ .costume-viewer-bottom{padding-bottom:0}
+}
