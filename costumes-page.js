@@ -80,13 +80,11 @@
       const caption=document.createElement('span');caption.className='costume-card-caption';
       const num=document.createElement('span');num.textContent=String(i+1).padStart(2,'0');
       const title=document.createElement('strong');title.textContent=item.title;
-      const arrow=document.createElement('span');arrow.className='costume-card-arrow';arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
+      const arrow=document.createElement('span');arrow.className='costume-card-arrow';arrow.innerHTML='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M8 5h11v11"/></svg>';arrow.setAttribute('aria-hidden','true');
       caption.append(num,title,arrow);card.append(visual,caption);fragment.appendChild(card);
     });
     grid.replaceChildren(fragment);
     costumes=list;
-    const stat=document.querySelector('.costumes-intro-meta span:last-child');
-    if(stat)stat.textContent=list.length+' образов';
   }
   fetch('/costumes-data.json',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error('Costume catalog not available');

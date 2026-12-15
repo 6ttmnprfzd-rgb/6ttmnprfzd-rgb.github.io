@@ -78,3 +78,30 @@
  .costume-viewer-prev,.costume-viewer-next{top:auto;bottom:2px;transform:none;width:39px;height:39px}
  .costume-viewer-bottom{padding-bottom:0}
 }
+
+/* Costume heading: align with the homepage's numbered editorial sections. */
+.costumes-page .costumes-intro{background:#fff;padding:clamp(44px,6vw,78px) 0 27px}
+.costumes-section-number{display:flex;align-items:center;gap:22px;margin:0 0 24px;color:#ed082c;font:900 19px/1 Arial,Helvetica,sans-serif}
+.costumes-section-number i{display:block;width:120px;height:2px;background:#b9b7b7}
+.costumes-brandline{display:flex;align-items:center;gap:10px;margin:0 0 15px;color:#56535a;font:800 11px/1.35 Arial,Helvetica,sans-serif;letter-spacing:.11em}
+.costumes-brand-slash{font-size:20px;letter-spacing:-.3em;padding-right:7px;color:#ed082c;font-weight:1000}
+.costumes-brand-divider{color:#ed082c}
+.costumes-intro h1{font-size:clamp(43px,6.4vw,86px);line-height:.96;letter-spacing:-.067em;color:#111114!important}
+.costumes-page .costumes-intro-content{align-items:flex-end}
+.costumes-page .costumes-intro-content>p{max-width:350px;color:#56535a}
+.costumes-title-underline{width:96px;height:6px;margin-top:22px;background:#ed082c;transform:skewX(-18deg)}
+.costumes-page .costumes-collection{padding-top:27px}
+.costume-card-arrow{display:inline-flex!important;align-items:center;justify-content:center;flex:none;width:24px;height:24px;color:#ed082c!important;font-family:Arial,Helvetica,sans-serif}
+.costume-card-arrow svg{display:block;width:21px;height:21px}
+@media(max-width:850px){.costumes-intro-content>p{margin-top:22px}}
+@media(max-width:650px){
+ .costumes-page .costumes-intro{padding:31px 0 23px}
+ .costumes-section-number{margin-bottom:22px;font-size:17px}
+ .costumes-section-number i{width:100px}
+ .costumes-brandline{font-size:10px;letter-spacing:.075em;margin-bottom:17px}
+ .costumes-intro h1{font-size:clamp(39px,10.8vw,60px);line-height:.98}
+ .costumes-page .costumes-intro-content>p{font-size:14px;line-height:1.55;margin-top:20px}
+ .costumes-title-underline{width:80px;height:5px;margin-top:20px}
+ .costume-card-arrow{width:23px;height:23px}
+ .costume-card-arrow svg{width:19px;height:19px}
+}
