@@ -89,11 +89,13 @@ function ready(){
   document.body.appendChild(dialog);
   const css=document.createElement('style');
   css.textContent=`
+#costumes-preview .costumes-preview-prev,#costumes-preview .costumes-preview-next{top:50%!important}
 #costumes-catalog-dialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(1150px,calc(100% - 40px));max-width:none;max-height:94dvh;padding:clamp(20px,3vw,38px);overflow:auto;overscroll-behavior:contain;color:#fff;background:rgba(20,20,25,.82);border:1px solid rgba(255,255,255,.2);border-radius:20px;box-shadow:0 28px 85px #0006,inset 0 1px 0 #ffffff1a;backdrop-filter:blur(12px) saturate(115%);-webkit-backdrop-filter:blur(12px) saturate(115%);font-family:Arial,Helvetica,sans-serif}
 #costumes-catalog-dialog:not([open]){display:none!important}
 #costumes-catalog-dialog::backdrop{background:rgba(13,12,15,.43);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #costumes-catalog-dialog [hidden]{display:none!important}
-#costumes-catalog-dialog .cc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+#costumes-catalog-dialog .cc-head{position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
+#costumes-catalog-dialog.cc-scrolled .cc-head{background:rgba(25,24,29,.94);border-radius:12px;box-shadow:0 6px 20px #0003;padding:10px}
 #costumes-catalog-dialog .cc-kicker{color:#ff6078;font-size:11px;font-weight:800;letter-spacing:.1em}
 #costumes-catalog-dialog h2{color:#fff;font-size:clamp(27px,4vw,46px);line-height:1.05;letter-spacing:-.045em;margin:12px 0 0;font-weight:900}
 #costumes-catalog-dialog button{cursor:pointer;font-family:inherit}
@@ -157,6 +159,7 @@ html:has(#costumes-catalog-dialog[open]) .club-pointer{display:none!important}
     if(index>=0)showCostume(index);
     closeButton.focus({preventScroll:true});
   }
+  dialog.addEventListener('scroll',()=>dialog.classList.toggle('cc-scrolled',dialog.scrollTop>8),{passive:true});
   closeButton.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{
     if(event.target!==dialog)return;
