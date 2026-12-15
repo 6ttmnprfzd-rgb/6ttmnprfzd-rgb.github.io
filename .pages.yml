@@ -1841,3 +1841,32 @@ content:
               - name: alt
                 label: Описание фотографии
                 type: string
+
+  - name: costumes_catalog
+    label: Костюмы и образы
+    type: file
+    path: costumes-data.json
+    format: json
+    fields:
+      - name: costumes
+        label: Коллекции костюмов
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - name: title
+            label: Название образа
+            type: string
+          - name: image
+            label: Карточка костюма (полное изображение)
+            type: image
+            options:
+              media: images
+          - name: thumbnail
+            label: Уменьшенная обложка (необязательно)
+            type: image
+            options:
+              media: images
+

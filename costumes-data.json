@@ -1,0 +1,64 @@
+{
+  "costumes": [
+    {
+      "title": "Классическое шапито",
+      "image": "images/costumes/classic-shapito.webp",
+      "thumbnail": "images/costumes/classic-shapito-thumb.webp"
+    },
+    {
+      "title": "Шахматный цирк",
+      "image": "images/costumes/chess-circus.webp",
+      "thumbnail": "images/costumes/chess-circus-thumb.webp"
+    },
+    {
+      "title": "Цирковое кабаре",
+      "image": "images/costumes/circus-cabaret.webp",
+      "thumbnail": "images/costumes/circus-cabaret-thumb.webp"
+    },
+    {
+      "title": "Зимние костюмы",
+      "image": "images/costumes/winter-costumes.webp",
+      "thumbnail": "images/costumes/winter-costumes-thumb.webp"
+    },
+    {
+      "title": "Триколор",
+      "image": "images/costumes/tricolor.webp",
+      "thumbnail": "images/costumes/tricolor-thumb.webp"
+    },
+    {
+      "title": "Чёрно-белая классика",
+      "image": "images/costumes/black-white-classic.webp",
+      "thumbnail": "images/costumes/black-white-classic-thumb.webp"
+    },
+    {
+      "title": "Чёрно-красный цирк",
+      "image": "images/costumes/black-red-circus.webp",
+      "thumbnail": "images/costumes/black-red-circus-thumb.webp"
+    },
+    {
+      "title": "Скоморохи",
+      "image": "images/costumes/skomorokhi.webp",
+      "thumbnail": "images/costumes/skomorokhi-thumb.webp"
+    },
+    {
+      "title": "Пьеро",
+      "image": "images/costumes/pierrot.webp",
+      "thumbnail": "images/costumes/pierrot-thumb.webp"
+    },
+    {
+      "title": "Новогодние эльфы",
+      "image": "images/costumes/new-year-elves.webp",
+      "thumbnail": "images/costumes/new-year-elves-thumb.webp"
+    },
+    {
+      "title": "Золотая карусель",
+      "image": "images/costumes/golden-carousel.webp",
+      "thumbnail": "images/costumes/golden-carousel-thumb.webp"
+    },
+    {
+      "title": "Неоновый цирк",
+      "image": "images/costumes/neon-circus.webp",
+      "thumbnail": "images/costumes/neon-circus-thumb.webp"
+    }
+  ]
+}
