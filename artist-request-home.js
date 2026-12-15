@@ -1568,7 +1568,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 (()=>{
  if(document.querySelector('script[src^="/costumes-entry.js"]'))return;
  const script=document.createElement('script');
- script.src='/costumes-entry.js?v=20261215carousel03';
+ script.src='/costumes-entry.js?v=20261215genresStyle';
  script.dataset.costumesEntry='1';
  document.head.appendChild(script);
 })();

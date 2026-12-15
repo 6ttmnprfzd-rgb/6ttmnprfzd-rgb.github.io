@@ -2,6 +2,7 @@
 (()=>{
 'use strict';
 const arrow='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+const downArrow='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>';
 function ready(){
   const header=document.querySelector('header.top,header.site-head');
   if(header){
@@ -57,14 +58,12 @@ function ready(){
     +'<button class="costumes-preview-prev" type="button" aria-label="Предыдущие костюмы" hidden>'+arrow+'</button>'
     +'<button class="costumes-preview-next" type="button" aria-label="Следующие костюмы">'+arrow+'</button>'
     +'</div>'
-    +'<div class="costumes-preview-progress" aria-hidden="true"><span></span></div>'
-    +'<div class="costumes-preview-bottom"><a class="costumes-preview-all" href="/kostyumy/">ВСЕ КОСТЮМЫ '+arrow+'</a></div>'
+    +'<div class="costumes-preview-bottom"><a class="costumes-preview-all" href="/kostyumy/">ВСЕ КОСТЮМЫ '+downArrow+'</a></div>'
     +'</div>';
   gallery.before(section);
   const grid=section.querySelector('#costumes-preview-grid');
   const prev=section.querySelector('.costumes-preview-prev');
   const next=section.querySelector('.costumes-preview-next');
-  const indicator=section.querySelector('.costumes-preview-progress span');
   let signature='',scrollPending=false;
   const safeImage=value=>{
     if(typeof value!=='string')return null;
@@ -85,9 +84,6 @@ function ready(){
     const scrollable=max>5;
     prev.hidden=!scrollable||current<5;
     next.hidden=!scrollable||current>max-5;
-    indicator.style.width=scrollable
-      ? Math.min(100,Math.max(8,100*(current+visible)/total))+'%'
-      :'100%';
   }
   function scrollCards(step){
     const cards=[...grid.querySelectorAll('.costumes-preview-card')];

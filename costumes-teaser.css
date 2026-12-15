@@ -81,3 +81,19 @@
 @media(prefers-reduced-motion:reduce){
  #costumes-preview .costumes-preview-grid{scroll-behavior:auto}
 }
+
+/* Same compact action treatment as "ВСЕ ЖАНРЫ": no decorative rulers. */
+#costumes-preview .costumes-preview-bottom{
+  border:0!important;
+  margin-top:5px!important;
+  padding:0 3px!important;
+}
+#costumes-preview .costumes-preview-all{
+  min-height:auto!important;
+  padding:12px 3px!important;
+  gap:8px!important;
+  font:900 12px/1.2 Arial,Helvetica,sans-serif!important;
+  letter-spacing:.07em!important;
+}
+#costumes-preview .costumes-preview-all svg{width:17px!important;height:17px!important}
+#costumes-preview .costumes-preview-progress{display:none!important}
