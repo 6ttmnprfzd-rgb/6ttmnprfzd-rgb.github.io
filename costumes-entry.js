@@ -84,7 +84,7 @@ function ready(){
   const dialog=document.createElement('dialog');
   dialog.id='costumes-catalog-dialog';
   dialog.setAttribute('aria-labelledby','costumes-catalog-title');
-  dialog.innerHTML='<div class="cc-head"><div class="cc-heading"><div class="cc-kicker">НОГИ в РУКИ / КОСТЮМЫ</div><h2 id="costumes-catalog-title">КОСТЮМЫ И ОБРАЗЫ</h2></div><button class="cc-close" type="button" aria-label="Закрыть костюмы">×</button></div>'
+  dialog.innerHTML='<div class="cc-close-anchor"><button class="cc-close" type="button" aria-label="Закрыть костюмы">×</button></div><div class="cc-head"><div class="cc-heading"><div class="cc-kicker">НОГИ в РУКИ / КОСТЮМЫ</div><h2 id="costumes-catalog-title">КОСТЮМЫ И ОБРАЗЫ</h2></div></div>'
     +'<div class="cc-grid"></div><div class="cc-view" hidden><button class="cc-back" type="button">← Все костюмы</button><div class="cc-stage"><button class="cc-prev" type="button" aria-label="Предыдущий костюм">‹</button><img alt=""><button class="cc-next" type="button" aria-label="Следующий костюм">›</button></div><div class="cc-count" aria-live="polite"></div></div>';
   document.body.appendChild(dialog);
   const css=document.createElement('style');
@@ -94,12 +94,12 @@ function ready(){
 #costumes-catalog-dialog:not([open]){display:none!important}
 #costumes-catalog-dialog::backdrop{background:rgba(13,12,15,.43);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #costumes-catalog-dialog [hidden]{display:none!important}
-#costumes-catalog-dialog .cc-head{position:sticky;top:0;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:20px}
-#costumes-catalog-dialog.cc-scrolled .cc-head{background:rgba(25,24,29,.94);border-radius:12px;box-shadow:0 6px 20px #0003;padding:10px}
+#costumes-catalog-dialog .cc-head{margin-bottom:20px;padding-right:55px;min-height:43px}
+#costumes-catalog-dialog .cc-close-anchor{position:sticky;top:10px;z-index:3;height:0;pointer-events:none}
 #costumes-catalog-dialog .cc-kicker{color:#ff6078;font-size:11px;font-weight:800;letter-spacing:.1em}
 #costumes-catalog-dialog h2{color:#fff;font-size:clamp(27px,4vw,46px);line-height:1.05;letter-spacing:-.045em;margin:12px 0 0;font-weight:900}
 #costumes-catalog-dialog button{cursor:pointer;font-family:inherit}
-#costumes-catalog-dialog .cc-close{position:sticky;top:0;flex:0 0 43px;width:43px;height:43px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #ffffffd1;background:rgba(250,248,249,.93);color:#161419;font-size:28px;line-height:1;box-shadow:0 8px 25px #0003}
+#costumes-catalog-dialog .cc-close{position:absolute;top:0;right:0;pointer-events:auto;width:43px;height:43px;display:grid;place-items:center;padding:0;border-radius:50%;border:1px solid #ffffffd1;background:rgba(250,248,249,.93);color:#161419;font-size:28px;line-height:1;box-shadow:0 8px 25px #0003}
 #costumes-catalog-dialog .cc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 #costumes-catalog-dialog .cc-card{display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#f7f0ec}
 #costumes-catalog-dialog .cc-card img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:contain}
@@ -159,7 +159,6 @@ html:has(#costumes-catalog-dialog[open]) .club-pointer{display:none!important}
     if(index>=0)showCostume(index);
     closeButton.focus({preventScroll:true});
   }
-  dialog.addEventListener('scroll',()=>dialog.classList.toggle('cc-scrolled',dialog.scrollTop>8),{passive:true});
   closeButton.addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',event=>{
     if(event.target!==dialog)return;
