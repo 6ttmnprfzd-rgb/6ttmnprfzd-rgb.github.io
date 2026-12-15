@@ -214,3 +214,57 @@
   .costumes-page .costumes-section-rule{flex-basis:32px}
   .costumes-page .costumes-section-heading .costumes-brandline{font-size:9px}
 }
+
+/* Costumes (mobile): one clear numbered heading and the actual original photo
+   beginning at the top edge of the CTA, matching the homepage layout. */
+.costumes-page .costumes-section-heading{
+  margin-bottom:22px;
+}
+.costumes-page .costumes-section-heading .costumes-section-rule{
+  flex:0 0 94px;
+}
+.costumes-page section.end-cta.format-end-cta.costumes-photo-cta{
+  position:relative;
+  isolation:isolate;
+}
+.costumes-page section.end-cta.format-end-cta.costumes-photo-cta>.end-cta-photo{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  object-fit:cover!important;
+  object-position:center 50%!important;
+  z-index:-2!important;
+  filter:none!important;
+  -webkit-mask-image:none!important;
+  mask-image:none!important;
+}
+@media(max-width:760px){
+  .costumes-page .costumes-section-heading{
+    gap:14px;margin-bottom:25px;
+  }
+  .costumes-page .costumes-section-heading .costumes-section-rule{
+    flex-basis:100px;
+  }
+  .costumes-page section.end-cta.format-end-cta.costumes-photo-cta{
+    min-height:clamp(620px,160vw,760px)!important;
+  }
+  .costumes-page section.end-cta.format-end-cta.costumes-photo-cta>.end-cta-photo{
+    object-position:center 50%!important;
+  }
+  .costumes-page section.end-cta.format-end-cta.costumes-photo-cta::before{
+    background:linear-gradient(180deg,
+      rgba(11,9,14,.49) 0%,
+      rgba(11,9,14,.35) 39%,
+      rgba(11,9,14,.18) 68%,
+      rgba(11,9,14,.02) 100%)!important;
+  }
+  .costumes-page section.end-cta.format-end-cta.costumes-photo-cta>.inner{
+    align-self:flex-start!important;
+    padding-top:24px!important;
+    padding-bottom:24px!important;
+  }
+}
