@@ -1006,18 +1006,24 @@ header.top .mobile-menu-panel a:hover,header.top .mobile-menu-panel a:focus-visi
 }
 </style>
 <style id="home-price-section-20261215">
-/* Numbered home section like 01–04, without old technical price arrow. */
-#price>.container>.eyebrow{display:flex!important;align-items:center!important;gap:14px!important;
-  color:#ed082c!important;font:900 15px/1.1 Arial,Helvetica,sans-serif!important;
-  margin:0 0 18px!important;letter-spacing:0!important}
-#price>.container>.eyebrow::after{content:""!important;display:block!important;
-  width:100px!important;height:2px!important;background:#ed082c!important}
+/* Home mobile menu: price and contacts use the same numbered column. */
+@media(max-width:850px){
+ header.top .mobile-menu-panel > a[href="#price"]::before,
+ header.top .mobile-menu-panel > a[href="#contacts"][data-contacts-open]::before{
+   display:block!important;flex:0 0 20px!important;
+   font:900 11px/1 Arial,Helvetica,sans-serif!important;
+   font-style:normal!important;letter-spacing:0!important;color:#ed082c!important;
+   transform:none!important;
+ }
+ header.top .mobile-menu-panel > a[href="#price"]::before{content:"07"!important}
+ header.top .mobile-menu-panel > a[href="#contacts"][data-contacts-open]::before{content:"08"!important}
+}
+/* Price section number inherits the same .eyebrow style as sections 01–04. */
 #price .price-feature{border:0!important;padding-top:12px!important;padding-bottom:24px!important}
 #price .pf-action{display:inline-flex!important;align-items:center!important;justify-content:center;
   gap:12px!important;white-space:nowrap!important;padding:14px 0!important}
 #price .pf-action svg{width:20px!important;height:20px!important;display:block!important;color:#ed082c}
 @media(max-width:600px){
- #price>.container>.eyebrow{margin-bottom:20px!important}
  #price .price-feature{padding:8px 0 22px!important}
  #price .pf-action{margin-top:8px!important;justify-content:flex-start!important}
 }
