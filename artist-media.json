@@ -230,7 +230,12 @@
     ]
   },
   "dzhampery": {
-    "video": "",
-    "photos": []
+    "video": "videos/jumpers-card.mov",
+    "photos": [
+      {
+        "image": "images/IMG_1629.jpeg",
+        "alt": "Джампер на мероприятии"
+      }
+    ]
   }
 }
