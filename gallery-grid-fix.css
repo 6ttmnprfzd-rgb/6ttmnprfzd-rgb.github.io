@@ -1473,6 +1473,7 @@ html.club-cursor-active #atmosphere-lightbox button {cursor:pointer!important}
     transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .45s,filter .45s,visibility .45s!important;
   }
   #gallery.atmosphere-cascade .gallery-film .shot[data-distance="1"] {
+    z-index:1!important;
     opacity:.72!important;
     visibility:visible!important;
     filter:brightness(.85)!important;
@@ -1480,6 +1481,7 @@ html.club-cursor-active #atmosphere-lightbox button {cursor:pointer!important}
     pointer-events:auto!important;
   }
   #gallery.atmosphere-cascade .gallery-film .shot.is-active {
+    z-index:2!important;
     opacity:1!important;
     visibility:visible!important;
     filter:none!important;
