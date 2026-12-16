@@ -2,7 +2,7 @@
 
 <html lang="ru">
 <head>
-<script src="/artist-request-home.js?v=20261216jumpers" defer></script>
+<script src="/artist-request-home.js?v=20261216lazy-gallery" defer></script>
 <link rel="stylesheet" href="/gallery-grid-fix.css">
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="#f9f8f5" name="theme-color"/><meta content="Ходулисты, жонглёры, мимы и другие цирковые артисты на мероприятия в Москве и МО. Встреча гостей, интерактивные выступления и цирковые номера." name="description"/>
@@ -1163,7 +1163,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  let slides=[],active=0,downX=null;
  function render(){
   const n=slides.length;if(!n)return;
-  slides.forEach((el,i)=>{let d=i-active;if(d>n/2)d-=n;if(d< -n/2)d+=n;el.style.setProperty('--offset',d);el.dataset.distance=Math.abs(d);el.classList.toggle('is-active',d===0);el.setAttribute('aria-hidden',Math.abs(d)>1?'true':'false');el.style.zIndex=String(n-Math.abs(d));el.style.pointerEvents=Math.abs(d)>1?'none':'auto'});
+  slides.forEach((el,i)=>{let d=i-active;if(d>n/2)d-=n;if(d< -n/2)d+=n;el.style.setProperty('--offset',d);el.dataset.distance=Math.abs(d);el.classList.toggle('is-active',d===0);el.setAttribute('aria-hidden',Math.abs(d)>1?'true':'false');el.style.zIndex=String(n-Math.abs(d));el.style.pointerEvents=Math.abs(d)>1?'none':'auto';const img=el.querySelector('img[data-gallery-src]');if(Math.abs(d)<=1&&img&&!img.hasAttribute('src'))img.src=img.dataset.gallerySrc});
   counter.textContent=String(active+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
   if(progress){progress.style.width=(100/n)+'%';progress.style.transform='translateX('+(active*100)+'%)'}
  }
@@ -1177,7 +1177,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  gallery.tabIndex=0;bindSlides();
  function imagePath(value){if(typeof value!=='string')return null;const path=value.replace(/^\/+/, '');return /^images\/[a-zA-Z0-9_./-]+$/.test(path)&&!path.includes('..')?path:null}
  function validItems(items){return Array.isArray(items)?items.filter(item=>item&&imagePath(item.image)):[]}
- function makeImg(item){const img=document.createElement('img');img.src=imagePath(item.image);img.alt=typeof item.alt==='string'?item.alt:'';img.loading='lazy';return img}
+ function makeImg(item,defer=false){const img=document.createElement('img');img.alt=typeof item.alt==='string'?item.alt:'';img.loading='lazy';img.decoding='async';if(defer)img.dataset.gallerySrc=imagePath(item.image);else img.src=imagePath(item.image);return img}
  fetch('gallery-data.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('gallery-data.json unavailable');return response.json()}).then(data=>{
   const homepage=validItems(data.homepage),photos=validItems(data.photos);
   const bulk=Array.isArray(data.bulk_photos)?data.bulk_photos.map(image=>({image,alt:'Фотография цирковой команды'})).filter(item=>imagePath(item.image)):[];
@@ -1203,7 +1203,7 @@ document.addEventListener('DOMContentLoaded',()=>{
    return true;
   });
   const homepageStream=window.matchMedia('(max-width:850px)').matches?mobileStream:homepage;
-  if(homepage.length){gallery.replaceChildren(...homepageStream.map(item=>{const shot=document.createElement('div');shot.className='shot';shot.append(makeImg(item));return shot}));bindSlides()}
+  if(homepage.length){gallery.replaceChildren(...homepageStream.map(item=>{const shot=document.createElement('div');shot.className='shot';shot.append(makeImg(item,true));return shot}));bindSlides()}
   if(Array.isArray(data.photos)||Array.isArray(data.bulk_photos)){
    grid.replaceChildren(...fullGallery.map(item=>{const btn=document.createElement('button');btn.type='button';btn.className='media-tile';btn.setAttribute('aria-label','Открыть фотографию: '+(item.alt||'Фотография'));btn.append(makeImg(item));return btn}));
    document.dispatchEvent(new Event('cms-gallery-updated'));
