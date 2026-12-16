@@ -32,6 +32,16 @@ function list3(s,regex,rows,render,label){
   if(index!==3)throw Error(label+' row count '+index+' instead of 3');
   return s;
 }
+/* About and price sections may contain two or three items. Preserve an
+   existing static text when the optional CMS field has not been filled. */
+const optionalText=(value,fallback)=>typeof value==='string'?esc(value):fallback;
+function listMatching(s,regex,rows,render,label){
+  if(!Array.isArray(rows)||rows.length<1||rows.length>3)throw Error(label+' must have one to three items');
+  const matches=[...s.matchAll(regex)];
+  if(matches.length!==rows.length)throw Error(label+' HTML/CMS row count mismatch: '+matches.length+'/'+rows.length);
+  let index=0;
+  return s.replace(regex,(...args)=>render(args,rows[index++]));
+}
 function transform(html,page){
   const t=(s,re,v,label)=>put(s,re,v,label);
   html=section(html,'<section class="format-video-hero"','<section class="content" aria-labelledby="about">',s=>{
@@ -48,7 +58,7 @@ function transform(html,page){
     s=t(s,/(<p class="kicker">)([\s\S]*?)(<\/p>)/,d.eyebrow,'about eyebrow');
     s=t(s,/(<h2 id="about">)([\s\S]*?)(<\/h2>)/,d.title,'about heading');
     s=t(s,/(<p class="section-lead">)([\s\S]*?)(<\/p>)/,d.description,'about description');
-    return list3(s,/(<article class="card"><h3>)([\s\S]*?)(<\/h3><p>)([\s\S]*?)(<\/p><\/article>)/g,d.cards,([_,a,b,c,d,e],row)=>a+esc(row.title)+c+esc(row.description)+e,'about cards');
+    return listMatching(s,/(<article class="card"><h3>)([\s\S]*?)(<\/h3><p>)([\s\S]*?)(<\/p><\/article>)/g,d.cards,([_,a,b,c,d,e],row)=>a+optionalText(row.title,b)+c+optionalText(row.description,d)+e,'about cards');
   });
   html=section(html,'<section class="content format-genre-section"','<section class="content" aria-labelledby="',s=>{
     s=t(s,/(<p class="kicker">)([\s\S]*?)(<\/p>)/,page.genres.eyebrow,'genre eyebrow');
@@ -59,7 +69,7 @@ function transform(html,page){
     s=t(s,/(<p class="kicker">)([\s\S]*?)(<\/p>)/,d.eyebrow,'costume eyebrow');
     s=t(s,/(<h2 id="new-year-costumes">)([\s\S]*?)(<\/h2>)/,d.title,'costume heading');
     s=t(s,/(<p class="section-lead">)([\s\S]*?)(<\/p>)/,d.description,'costume description');
-    s=list3(s,/(<figcaption><strong>)([\s\S]*?)(<\/strong><span>)([\s\S]*?)(<\/span><\/figcaption>)/g,d.cards,([_,a,b,c,d,e],row)=>a+esc(row.title)+c+esc(row.description)+e,'costume cards');
+    s=list3(s,/(<figcaption><strong>)([\s\S]*?)(<\/strong><span>)([\s\S]*?)(<\/span><\/figcaption>)/g,d.cards,([_,a,b,c,d,e],row)=>a+optionalText(row.title,b)+c+optionalText(row.description,d)+e,'costume cards');
     return t(s,/(<p class="gallery-next"><a href="\/#gallery">)([\s\S]*?)(<svg)/,d.gallery_button+' ','gallery link');
   });
   html=section(html,'<section class="content" aria-labelledby="price">','<section class="content faq"',s=>{
@@ -67,7 +77,7 @@ function transform(html,page){
     s=t(s,/(<p class="kicker">)([\s\S]*?)(<\/p>)/,d.eyebrow,'price eyebrow');
     s=t(s,/(<h2 id="price">)([\s\S]*?)(<\/h2>)/,d.title,'price heading');
     s=t(s,/(<p class="price-note">)([\s\S]*?)(<\/p>)/,d.note,'price note');
-    return list3(s,/(<div class="price-point"><span class="price-point-label">)([\s\S]*?)(<\/span><strong>)([\s\S]*?)(<\/strong><\/div>)/g,d.points,([_,a,b,c,d,e],row)=>a+esc(row.label)+c+esc(row.value)+(row.unit?' <small>'+esc(row.unit)+'</small>':'')+e,'price rows');
+    return listMatching(s,/(<div class="price-point"><span class="price-point-label">)([\s\S]*?)(<\/span><strong>)([\s\S]*?)(<\/strong><\/div>)/g,d.points,([_,a,b,c,d,e],row)=>a+esc(row.label)+c+esc(row.value)+(row.unit?' <small>'+esc(row.unit)+'</small>':'')+e,'price rows');
   });
   html=section(html,'<section class="content faq"','<section class="content" aria-labelledby="similar">',s=>{
     const d=page.faq;
