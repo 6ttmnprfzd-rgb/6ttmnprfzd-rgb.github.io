@@ -1029,7 +1029,7 @@ header.top .mobile-menu-panel a:hover,header.top .mobile-menu-panel a:focus-visi
 <body>
 <header class="top"><div class="container nav"><a aria-label="НОГИ в РУКИ" class="logo brand-brush" href="#home">НОГИ в РУКИ</a><span class="brand-sub">цирковая<br/>команда</span><nav class="links"><a href="#home">Главная</a><a href="#formats">Форматы</a><a href="#genres">Жанры</a><a href="#gallery">Галерея</a><a href="#price">Прайс</a><a href="#contacts" data-contacts-open="true">Контакты</a></nav><a class="btn" data-request-open="true" href="#request">Оставить заявку →</a><details class="mobile-menu"><summary aria-label="Открыть меню"><svg aria-hidden="true" viewbox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav aria-label="Навигация по сайту" class="mobile-menu-panel"><a href="#home">Главная</a><a href="#formats">Форматы</a><a href="#genres">Жанры</a><a href="#gallery">Галерея</a><a href="#price">Прайс</a><a href="#contacts" data-contacts-open="true">Контакты</a></nav></details></div></header>
 <main>
-<section class="hero hero-video-layout" id="home"><div class="hero-art hero-video-art"><video aria-label="Выступления цирковой команды НОГИ в РУКИ" autoplay="" loop="" muted="" playsinline="" poster="images/photo-01.jpg" preload="metadata"><source src="hero-video.mp4" type="video/mp4"/></video></div><div class="container"><div class="hero-copy"><h1>Цирковые<br/>артисты<br/><span>на ваше<br/>мероприятие</span></h1><p>Встречаем гостей, создаём атмосферу, удивляем и вовлекаем. Цирк среди гостей и на сцене — это всегда особенные эмоции.</p><a class="btn" data-request-open="true" href="#request">Обсудить мероприятие →</a></div></div><div class="hero-tag">Цирк<br/>среди<br/>гостей ↗</div></section>
+<section class="hero hero-video-layout" id="home"><div class="hero-art hero-video-art"><video aria-label="Выступления цирковой команды НОГИ в РУКИ" autoplay="" loop="" muted="" playsinline="" poster="images/photo-01.jpg" preload="none"><source data-src="hero-video.mp4" type="video/mp4"/></video></div><div class="container"><div class="hero-copy"><h1>Цирковые<br/>артисты<br/><span>на ваше<br/>мероприятие</span></h1><p>Встречаем гостей, создаём атмосферу, удивляем и вовлекаем. Цирк среди гостей и на сцене — это всегда особенные эмоции.</p><a class="btn" data-request-open="true" href="#request">Обсудить мероприятие →</a></div></div><div class="hero-tag">Цирк<br/>среди<br/>гостей ↗</div></section>
 <section class="section" id="formats"><div class="container"><div class="eyebrow">01</div><div class="section-heading"><h2>Форматы<br/>нашей работы</h2></div><div class="formats">
 <article class="format"><div class="format-visual"><img alt="Мим жонглирует среди гостей" loading="lazy" src="images/cms-photo-001.jpg"/><div class="format-image-title"><span>РАУС</span></div></div><strong>Артисты среди гостей</strong><p>Встречают публику, работают на welcome-зоне и в зале, общаются, удивляют и вовлекают гостей в цирковые активности.</p><button aria-haspopup="dialog" class="format-more" data-format="0" type="button">Подробнее ↗</button><div class="duration">Продолжительность <b>от 1 часа</b></div></article>
 <article class="format"><div class="format-visual"><img alt="Сценическая программа" loading="lazy" src="images/photo-06.jpg"/><div class="format-image-title"><span>ШОУ</span></div></div><strong>Динамичная цирковая программа</strong><p>Полноценное сценическое выступление с несколькими жанрами, общей композицией и взаимодействием со зрителями.</p><button aria-haspopup="dialog" class="format-more" data-format="1" type="button">Подробнее ↗</button><div class="duration">Продолжительность <b>~ 40–45 минут</b></div></article>
@@ -1249,6 +1249,23 @@ document.addEventListener('DOMContentLoaded',()=>{
 </script><script>
 /* Pages CMS: independent images for the hero, formats, artists and footer. */
 document.addEventListener('DOMContentLoaded', () => {
+ const heroVideo=document.querySelector('#home video');
+ const heroSource=heroVideo?.querySelector('source');
+ let heroStarted=false;
+ function startHero(){
+  if(heroStarted||!heroVideo||!heroSource||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const src=heroSource.dataset.src;
+  if(!src)return;
+  heroStarted=true;
+  heroSource.src=src;
+  heroVideo.load();
+  heroVideo.play().catch(()=>{});
+ }
+ function scheduleHero(){window.setTimeout(startHero,150)}
+ if(document.readyState==='complete')scheduleHero();
+ else window.addEventListener('load',scheduleHero,{once:true});
+ // A slow third-party script must not prevent the original video from starting.
+ window.setTimeout(startHero,4000);
  fetch('site-media.json', {cache:'no-store'}).then(r => {if(!r.ok) throw Error('site-media.json unavailable');return r.json()}).then(data => {
   if(!data || typeof data!=='object') return;
   const valid = key => typeof data[key]==='string' ? data[key].trim() : '';
@@ -1257,7 +1274,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if(video){
    const poster=valid('hero_poster'),src=valid('hero_video');
    if(poster) video.poster=poster;
-   if(src){const source=video.querySelector('source');if(source && source.getAttribute('src')!==src){source.src=src;video.load();video.play().catch(()=>{});}}
+   if(src&&heroSource&&heroSource.dataset.src!==src){heroSource.dataset.src=src;if(heroStarted){heroSource.src=src;video.load();video.play().catch(()=>{});}}
   }
   ['format_raus','format_show','format_numbers'].forEach((key,i)=>setImage('#formats .format:nth-child('+(i+1)+') .format-visual img',key));
   document.querySelectorAll('#genres .genres-featured > .genre').forEach((card,i)=>{
