@@ -904,7 +904,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     index=(at+photos.length)%photos.length;
     const image=photos[index].querySelector('img');
     if(!image)return;
-    display.src=image.currentSrc||image.src;
+    display.src=image.currentSrc||image.getAttribute('src')||image.dataset.gallerySrc||'';
     display.alt=image.alt||'Фотография мероприятия';
     counter.textContent=(index+1)+' / '+photos.length;
   };
