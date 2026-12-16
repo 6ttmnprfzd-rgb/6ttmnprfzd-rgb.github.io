@@ -1097,3 +1097,19 @@ body:has(.format-end-cta[data-photo-field="newyear_end_photo"]) .price-box--stru
   body:has(.format-end-cta[data-photo-field="newyear_end_photo"]) .price-box--structured .price-point{padding:8px 10px!important;gap:8px!important;}
   body:has(.format-end-cta[data-photo-field="newyear_end_photo"]) .price-box--structured .price-action{min-height:42px!important;padding:9px 14px!important;}
 }
+
+/* Desktop only: keep the full navigation inside its floating surface and
+   match the homepage's centered editorial catalogue action. */
+@media(min-width:951px){
+ .site-head.top.is-floating{width:100%!important;margin-inline:auto!important;box-sizing:border-box!important}
+ .site-head.top .container.nav{box-sizing:border-box!important;min-width:0;gap:clamp(7px,1vw,15px);padding-inline:clamp(12px,1.5vw,20px)}
+ .site-head.top .links{gap:clamp(8px,1.1vw,16px);min-width:0}
+ .site-head.top .logo.brand-brush{flex-basis:88px;min-width:88px}
+ .site-head.top .nav>.btn{padding-inline:clamp(10px,1.3vw,16px)!important;font-size:11px!important}
+ .site-head.top .links>a,.site-head.top .links .formats-nav-dropdown>summary{font-size:clamp(10px,1vw,13px)!important}
+}
+@media(min-width:851px){
+ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"])) .format-genres-all-wrap{justify-content:center!important;padding:14px 0 23px!important}
+ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"])) .format-genres-all.format-genres-home-link{padding:10px 0 12px!important;border-bottom:1px solid #ed082c!important;font:800 16px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.025em!important;gap:12px!important}
+ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"])) .format-genres-all.format-genres-home-link svg{width:16px!important;height:16px!important;stroke:#ed082c!important;stroke-width:1.8!important}
+}
