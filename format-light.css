@@ -931,3 +931,146 @@ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-fiel
  body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) section.content[aria-labelledby="about"] .cards:has(> .card:nth-child(2):last-child),
  body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) .price-box--structured .price-points:has(> .price-point:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}
 }
+
+/* Pricing: compact rhythm between the numbered kicker, heading and preview.
+   Applies to all four format pages, including New Year. */
+main > section.content[aria-labelledby="price"]{
+  display:block!important;
+  padding:36px 0 42px!important;
+  min-height:0!important;
+}
+main > section.content[aria-labelledby="price"] > p.kicker{
+  margin:0 0 18px!important;
+  min-height:0!important;
+  gap:12px!important;
+}
+main > section.content[aria-labelledby="price"] > h2#price{
+  display:block!important;
+  margin:0 0 20px!important;
+  padding:0!important;
+  min-height:0!important;
+}
+main > section.content[aria-labelledby="price"] > h2#price::after{
+  margin-top:12px!important;
+}
+main > section.content[aria-labelledby="price"] > .price-box{
+  margin:0!important;
+}
+@media(max-width:760px){
+  main > section.content[aria-labelledby="price"]{padding:27px 0 32px!important;}
+  main > section.content[aria-labelledby="price"] > p.kicker{margin-bottom:17px!important;}
+  main > section.content[aria-labelledby="price"] > h2#price{margin-bottom:19px!important;}
+}
+
+/* Editorial format stories: a compact photographic break and expressive
+   rose accents, rather than a stack of identical technical cards. */
+main > section.content[aria-labelledby="about"]:has(> .format-about-photo){
+  display:grid!important;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
+  column-gap:clamp(20px,4vw,48px);
+  row-gap:0;
+  align-items:start;
+}
+main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > :is(.kicker,h2,.cards){
+  grid-column:1/-1;
+}
+main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > h2{
+  margin:0 0 22px!important;
+}
+main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > .section-lead{
+  grid-column:1;grid-row:3;align-self:center;
+  margin:0!important;
+  color:#4f4d50!important;
+  font-size:clamp(15px,1.5vw,19px)!important;
+  line-height:1.55!important;
+}
+main > section.content[aria-labelledby="about"] > .format-about-photo{
+  grid-column:2;grid-row:3;
+  align-self:center;
+  margin:0!important;
+  width:100%;
+  aspect-ratio:16/10;
+  max-height:285px;
+  overflow:hidden;
+  border-radius:14px;
+  background:#e9e3df;
+}
+.format-about-photo img{
+  display:block;width:100%;height:100%;
+  object-fit:cover;object-position:center 42%;
+}
+main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > .cards{
+  margin:24px 0 0!important;
+  gap:12px!important;
+  align-items:stretch;
+}
+body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card{
+  position:relative;
+  border:0!important;
+  border-top:1px solid #e8e3df!important;
+  border-radius:0!important;
+  background:transparent!important;
+  padding:15px 3px 12px!important;
+  box-shadow:none!important;
+}
+body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card:first-child{
+  border:0!important;
+  border-radius:12px!important;
+  background:#fce8e9!important;
+  padding:17px 18px!important;
+}
+body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card h3{
+  display:block!important;
+  font-size:clamp(17px,1.7vw,22px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.025em!important;
+  margin:0 0 8px!important;
+}
+body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card h3::before{
+  content:"";
+  display:block;
+  width:25px;height:3px;
+  background:#ed082c;
+  transform:skewX(-20deg);
+  border-radius:1px;
+  margin:0 0 10px;
+}
+body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card p{
+  margin:0!important;
+  font-size:14px!important;
+  line-height:1.5!important;
+  color:#514d50!important;
+}
+@media(max-width:760px){
+  main > section.content[aria-labelledby="about"]:has(> .format-about-photo){
+    display:block!important;
+    padding:30px 0 35px!important;
+  }
+  main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > h2{
+    margin:0 0 17px!important;
+  }
+  main > section.content[aria-labelledby="about"] > .format-about-photo{
+    aspect-ratio:16/9;
+    max-height:210px;
+    margin:0 0 17px!important;
+    border-radius:12px;
+  }
+  main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > .section-lead{
+    font-size:15px!important;
+    line-height:1.5!important;
+  }
+  main > section.content[aria-labelledby="about"]:has(> .format-about-photo) > .cards{
+    margin:19px 0 0!important;
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+  body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card{
+    padding:12px 3px 7px!important;
+  }
+  body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card:first-child{
+    padding:14px 15px!important;
+  }
+  body:has(.format-about-photo) section.content[aria-labelledby="about"] .cards > .card h3::before{
+    margin-bottom:8px;
+  }
+}
