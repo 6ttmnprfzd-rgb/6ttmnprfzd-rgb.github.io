@@ -925,3 +925,9 @@ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-fiel
  body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) .price-box--structured .price-point strong{font-size:16px!important;}
  body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) .price-box--structured .price-action{width:100%;min-height:44px!important;}
 }
+
+/* Let two-item previews occupy the whole row instead of leaving an empty third column. */
+@media(min-width:761px){
+ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) section.content[aria-labelledby="about"] .cards:has(> .card:nth-child(2):last-child),
+ body:has(.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])) .price-box--structured .price-points:has(> .price-point:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));}
+}
