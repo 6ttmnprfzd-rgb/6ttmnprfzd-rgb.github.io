@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 (()=>{
   if(document.querySelector('script[data-artist-genre-navigation]'))return;
   const s=document.createElement('script');
-  s.src='/artist-genre-navigation.js?v=20261021d';
+  s.src='/artist-genre-navigation.js?v=20261216jumpers';
   s.dataset.artistGenreNavigation='true';
   document.head.appendChild(s);
 })();
@@ -783,7 +783,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     'Колесо Сира','Баланс на ноже','Эквилибр на тростях','Хулахупы',
     'Гимнастка в Зорб-шаре','Гимнастка в партерном кольце','Диаболо',
     'Эквилибр на катушках','Эквилибр на стульях','Контактное жонглирование',
-    'Вольностоящая лестница','Шляпник'
+    'Вольностоящая лестница','Шляпник','Джамперы'
   ];
   const field=document.createElement('details');
   field.className='request-performers request-field wide';
