@@ -1227,7 +1227,11 @@ document.getElementById('open-media').addEventListener('click',open);overlay.que
 document.addEventListener('DOMContentLoaded',()=>{
  const library=document.querySelector('#media-overlay [data-media-content="videos"] .video-library');
  if(!library)return;
- fetch('videos-data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('videos-data.json unavailable');return r.json()}).then(data=>{
+ let videoListLoaded=false,videoListPending=false;
+ function loadVideoList(){
+ if(videoListLoaded||videoListPending)return;
+ videoListPending=true;
+ fetch('videos-data.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('videos-data.json unavailable');return r.json()}).then(data=>{
   if(!data||!Array.isArray(data.videos))return;
   const fragment=document.createDocumentFragment();
   data.videos.forEach((item,i)=>{
@@ -1244,7 +1248,12 @@ document.addEventListener('DOMContentLoaded',()=>{
    info.append(strong,title);card.append(button,info);fragment.append(card);
   });
   library.replaceChildren(fragment);
- }).catch(e=>console.warn('Video CMS data not loaded; using original cards',e));
+  videoListLoaded=true;
+ }).catch(e=>console.warn('Video CMS data not loaded; using original cards',e)).finally(()=>{videoListPending=false});
+ }
+ const videoTab=document.querySelector('#media-overlay [data-media-tab="videos"]');
+ videoTab?.addEventListener('click',loadVideoList);
+ if(videoTab?.getAttribute('aria-selected')==='true')loadVideoList();
 });
 </script><script>
 /* Pages CMS: independent images for the hero, formats, artists and footer. */
