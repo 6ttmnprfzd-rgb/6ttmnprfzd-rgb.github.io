@@ -265,6 +265,8 @@
   document.querySelectorAll('a[href="/#price"],a[href="/#contacts"],a[href="/#gallery"]').forEach(a=>{
     const key=a.getAttribute('href').slice(2);
     a.addEventListener('click',e=>{
+      // Preserve the established phone navigation on the costume catalogue.
+      if(document.body.classList.contains('costumes-page')&&(!matchMedia('(min-width:851px)').matches||key==='price'))return;
       if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
       e.preventDefault();
       const menu=a.closest('.mobile-menu');
