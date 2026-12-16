@@ -302,3 +302,14 @@ section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-phot
     padding-bottom:35px!important;
   }
 }
+
+/* Compact phone finale: overlap the photo's upper edge with the copy; crop excess ceiling, not the performers. */
+@media(max-width:850px){
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{z-index:2;padding:36px 22px 18px!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture,
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > img.end-cta-photo{margin-top:-55px; height:clamp(290px,93vw,420px)!important;flex:none;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-photo{height:100%!important;object-fit:cover!important;object-position:center 85%!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture::after{height:30%;background:linear-gradient(to bottom,#171315 0%,rgba(23,19,21,.65) 35%,transparent 100%);}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{margin:16px 0 20px!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{margin-top:16px;}
+}
