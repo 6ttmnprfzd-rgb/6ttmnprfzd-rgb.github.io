@@ -1,4 +1,4 @@
-/* Compact navigation between all 18 artist genres.
+/* Compact navigation between all 19 artist genres.
    Desktop: just under the photo. Mobile: immediately under the title. */
 (()=>{
   'use strict';
@@ -20,7 +20,8 @@
     ['chairs','ekvilibr-na-stulyah','Эквилибр на стульях'],
     ['contact','kontaktnoe-zhonglirovanie','Контактное жонглирование'],
     ['ladder','volnostoyashchaya-lestnitsa','Вольностоящая лестница'],
-    ['hatter','shlyapnik','Шляпник']
+    ['hatter','shlyapnik','Шляпник'],
+    ['jumpers','dzhampery','Джамперы']
   ];
   if(document.getElementById('artist-genre-nav-style'))return;
   const css=document.createElement('style');
