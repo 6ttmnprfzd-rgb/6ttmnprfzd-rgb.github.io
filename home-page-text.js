@@ -108,6 +108,56 @@
       if(desc && typeof data.seo.description==='string')desc.content=data.seo.description;
     }
   }
+  // Compact interactive price teaser; the existing button still opens the complete price modal.
+  const priceButton=document.querySelector('#price .price-feature');
+  if(priceButton&&!priceButton.querySelector('.pf-preview')){
+    const preview=document.createElement('span');
+    preview.className='pf-preview';
+    const label=document.createElement('span');
+    label.className='pf-preview-label';
+    label.textContent='Стоимость в формате РАУС';
+    preview.append(label);
+    const rows=document.createElement('span');
+    rows.className='pf-preview-rows';
+    preview.append(rows);
+    function renderPrice(items){
+      rows.replaceChildren();
+      for(const item of items){
+        const row=document.createElement('span');
+        row.className='pf-preview-row';
+        const name=document.createElement('span');
+        name.textContent=item.name;
+        const value=document.createElement('strong');
+        value.textContent=item.price;
+        row.append(name,value);rows.append(row);
+      }
+    }
+    renderPrice([{name:'Ходулист',price:'9 000 ₽/час'},{name:'Жонглёр',price:'10 000 ₽/час'}]);
+    priceButton.querySelector('.pf-action')?.before(preview);
+    fetch('/price-data.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Price data unavailable');return r.json()}).then(data=>{
+      const items=data?.raus?.blocks?.filter(item=>item.type==='item'&&typeof item.name==='string'&&typeof item.price==='string').slice(0,2);
+      if(items?.length===2)renderPrice(items);
+    }).catch(()=>{});
+    const style=document.createElement('style');
+    style.textContent=`
+      #price .price-feature{grid-template-columns:minmax(0,1fr) auto!important;gap:12px 24px!important;padding:12px 0 25px!important;}
+      #price .pf-title{font-size:clamp(34px,5vw,58px)!important;grid-column:1/-1!important;}
+      #price .pf-sub{grid-column:1/-1!important;}
+      #price .pf-preview{display:block;grid-column:1;grid-row:auto;min-width:0;width:min(100%,560px);margin-top:5px;}
+      #price .pf-preview-label{display:block;color:#68646a;font:600 12px/1.4 Arial,sans-serif;margin-bottom:8px;}
+      #price .pf-preview-rows{display:grid;gap:0;border-top:1px solid #e6e2e0;}
+      #price .pf-preview-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:10px 0;border-bottom:1px solid #e6e2e0;font:500 15px/1.3 Arial,sans-serif;color:#18171b;}
+      #price .pf-preview-row strong{font:800 16px/1.3 Arial,sans-serif;white-space:nowrap;}
+      #price .pf-action{grid-column:2!important;grid-row:3!important;align-self:end;justify-self:end;}
+      @media(max-width:600px){
+        #price .price-feature{grid-template-columns:1fr!important;gap:9px!important;}
+        #price .pf-title{font-size:clamp(34px,9vw,48px)!important;}
+        #price .pf-preview,#price .pf-action{grid-column:1!important;grid-row:auto!important;}
+        #price .pf-action{justify-self:start;margin-top:3px!important;}
+      }
+    `;
+    document.head.append(style);
+  }
   fetch('/home-page-content.json',{cache:'no-store'})
     .then(r=>{if(!r.ok)throw new Error('Homepage CMS text unavailable');return r.json()})
     .then(apply)
