@@ -28,7 +28,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     zorb:'gimnastka-v-zorb-share',aerialring:'gimnastka-v-parternom-koltse',
     diabolo:'diabolo',rollers:'ekvilibr-na-katushkah',
     chairs:'ekvilibr-na-stulyah',contact:'kontaktnoe-zhonglirovanie',
-    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik'
+    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik',jumpers:'dzhampery'
   };
   const photo=modal.querySelector('#artist-dialog-photo');
   const frame=modal.querySelector('.artist-photo-wrap');
@@ -157,6 +157,11 @@ document.addEventListener('DOMContentLoaded',()=>{
     {
       key:'hatter',slug:'shlyapnik',title:'Шляпник',
       description:'Цирковое выступление с использованием шляп и выразительных трюков. Формат и наполнение подбираются под мероприятие.'
+    },
+    {
+      key:'jumpers',slug:'dzhampery',title:'Джамперы',
+      description:'Джамперы — артисты на специальных пружинных ходулях. Высокие прыжки, акробатические трюки и яркое взаимодействие с гостями создают динамичную атмосферу мероприятия.',
+      price:'35 000 ₽ / час'
     }
   ];
   const priceNote='Стоимость зависит от формата выступления, даты, площадки и технических условий. Подробности уточняем при обсуждении мероприятия.';
@@ -187,7 +192,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     if(dialog.open)return;
     heading.textContent=info.title;
     description.textContent=info.description;
-    price.textContent='Стоимость по запросу';
+    price.textContent=info.price||'Стоимость по запросу';
     const note=dialog.querySelector('.artist-price-note');
     if(note)note.textContent=priceNote;
     if(photo){photo.hidden=true;photo.removeAttribute('src')}
@@ -233,7 +238,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     cards.push(card);
   });
   // The homepage's existing carousel listeners captured the original 16 cards.
-  // Keep its counter accurate for the two additional cards, without replacing the carousel.
+  // Keep its counter accurate for the additional cards, without replacing the carousel.
   const count=root.querySelector('.genres-count');
   function updateCount(){
     if(!count)return;
@@ -382,7 +387,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     aerialring:'gimnastka-v-parternom-koltse',
     diabolo:'diabolo',rollers:'ekvilibr-na-katushkah',
     chairs:'ekvilibr-na-stulyah',contact:'kontaktnoe-zhonglirovanie',
-    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik'
+    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik',jumpers:'dzhampery'
   };
   const containers=[
     document.querySelector('#genres .genres-featured'),
@@ -440,7 +445,7 @@ document.addEventListener('DOMContentLoaded',()=>{
 });
 
 
-/* Shared CMS copy and pricing for all 18 genre cards. */
+/* Shared CMS copy and pricing for all 19 genre cards. */
 document.addEventListener('DOMContentLoaded',()=>{
   const dialog=document.getElementById('artist-dialog');
   const heading=dialog?.querySelector('#artist-dialog-title');
@@ -472,7 +477,8 @@ document.addEventListener('DOMContentLoaded',()=>{
     {key:'chairs',slug:'ekvilibr-na-stulyah',title:"Эквилибр на стульях"},
     {key:'contact',slug:'kontaktnoe-zhonglirovanie',title:"Контактное жонглирование"},
     {key:'ladder',slug:'volnostoyashchaya-lestnitsa',title:"Вольностоящая лестница"},
-    {key:'hatter',slug:'shlyapnik',title:"Шляпник"}
+    {key:'hatter',slug:'shlyapnik',title:"Шляпник"},
+    {key:'jumpers',slug:'dzhampery',title:"Джамперы"}
   ];
   fetch('/artist-content.json',{cache:'no-store'}).then(response=>{
     if(!response.ok)throw Error('Artist text unavailable');
@@ -548,7 +554,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     aerialring:'gimnastka-v-parternom-koltse',
     diabolo:'diabolo',rollers:'ekvilibr-na-katushkah',
     chairs:'ekvilibr-na-stulyah',contact:'kontaktnoe-zhonglirovanie',
-    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik'
+    ladder:'volnostoyashchaya-lestnitsa',hatter:'shlyapnik',jumpers:'dzhampery'
   };
   const back=document.createElement('button');
   back.className='media-artist-back';
