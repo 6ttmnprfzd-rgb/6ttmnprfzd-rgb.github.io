@@ -202,60 +202,60 @@ section.end-cta.format-end-cta{
   }
 }
 
-/* Match the homepage finale on the three regular format pages only.
-   Keep the separate New Year design and all CMS photo settings intact. */
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]){
+/* Match the homepage finale on all four format pages.
+   Keep all individual CMS photo settings intact. */
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]){
   align-items:flex-start!important;
   min-height:680px;
 }
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .inner{
   align-self:flex-start!important;
   padding-top:75px!important;
   padding-bottom:75px!important;
   text-align:left;
 }
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner p.kicker{
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .inner p.kicker{
   display:none!important;
 }
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) h2{
   line-height:.96;
   text-wrap:initial;
   margin:0 0 16px;
 }
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-description{
   margin:20px 0 25px!important;
   line-height:1.5;
 }
-section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-contacts{
   margin-top:20px;
 }
 @media(min-width:851px){
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) h2{
     max-width:min(48%,590px);
     font-size:clamp(40px,4.35vw,69px);
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-description{
     max-width:min(48%,490px);
     font-size:clamp(15px,1.4vw,18px);
   }
 }
 @media(max-width:850px){
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]){
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]){
     display:flex!important;
     flex-direction:column!important;
     min-height:0!important;
     background:#171315!important;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])::before{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"])::before{
     display:none!important;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .inner{
     order:0;
     width:100%;
     padding:48px 22px 42px!important;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture,
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > img.end-cta-photo{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > picture,
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > img.end-cta-photo{
     position:relative!important;
     order:1;
     display:block;
@@ -263,7 +263,7 @@ section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-phot
     overflow:hidden;
     line-height:0;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-photo{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-photo{
     position:relative!important;
     inset:auto!important;
     display:block;
@@ -276,7 +276,7 @@ section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-phot
     transform:none!important;
     z-index:0;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture::after{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > picture::after{
     content:"";
     position:absolute;
     inset:0 0 auto;
@@ -284,20 +284,20 @@ section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-phot
     background:linear-gradient(to bottom,#171315,transparent);
     pointer-events:none;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) h2{
     max-width:100%;
     font-size:clamp(35px,9vw,48px);
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-description{
     font-size:15px;
   }
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-contacts{
     font-size:12px;
     gap:10px 16px;
   }
 }
 @media(max-width:520px){
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .inner{
     padding-top:42px!important;
     padding-bottom:35px!important;
   }
@@ -305,11 +305,18 @@ section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-phot
 
 /* Compact phone finale: overlap the photo's upper edge with the copy; crop excess ceiling, not the performers. */
 @media(max-width:850px){
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{z-index:2;padding:36px 22px 18px!important;}
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture,
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > img.end-cta-photo{margin-top:-55px; height:clamp(290px,93vw,420px)!important;flex:none;}
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-photo{height:100%!important;object-fit:cover!important;object-position:center 85%!important;}
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture::after{height:30%;background:linear-gradient(to bottom,#171315 0%,rgba(23,19,21,.65) 35%,transparent 100%);}
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{margin:16px 0 20px!important;}
-  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{margin-top:16px;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .inner{z-index:2;padding:36px 22px 18px!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > picture,
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > img.end-cta-photo{margin-top:-55px; height:clamp(290px,93vw,420px)!important;flex:none;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-photo{height:100%!important;object-fit:cover!important;object-position:center 85%!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) > picture::after{height:30%;background:linear-gradient(to bottom,#171315 0%,rgba(23,19,21,.65) 35%,transparent 100%);}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-description{margin:16px 0 20px!important;}
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"],[data-photo-field="newyear_end_photo"]) .end-cta-contacts{margin-top:16px;}
+}
+
+/* Winter group portraits: avoid cutting off faces in the compact photo. */
+@media(max-width:850px){
+  section.end-cta.format-end-cta[data-photo-field="newyear_end_photo"] .end-cta-photo{
+    object-position:center 55%!important;
+  }
 }
