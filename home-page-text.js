@@ -130,7 +130,7 @@
     const action=priceButton.querySelector('.pf-action');
     if(action){
       firstText(action,'ПОЛНЫЙ ПРАЙС');
-      action.querySelector('path')?.setAttribute('d','M7 17 17 7M8 7h9v9');
+      action.querySelector('path')?.setAttribute('d','m6 9 6 6 6-6');
     }
     priceButton.setAttribute('aria-haspopup','dialog');
     function renderPrice(items){
@@ -163,8 +163,8 @@
       #price .pf-preview-row strong{font:800 16px/1.3 Arial,sans-serif;white-space:nowrap;}
       #price .pf-preview-more{display:flex;justify-content:center;align-items:center;width:100%;height:28px;color:#77716e;}
       #price .pf-preview-more svg{width:18px;height:18px;display:block;}
-      #price .pf-action{grid-column:2!important;grid-row:2!important;align-self:end;justify-self:end;min-height:40px!important;padding:8px 0!important;margin:0!important;border:0!important;border-bottom:0!important;background:transparent!important;color:#171717!important;font:600 13px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:0!important;gap:8px!important;}
-      #price .pf-action svg{width:17px!important;height:17px!important;color:currentColor!important;}
+      #price .pf-action{grid-column:2!important;grid-row:2!important;align-self:end;justify-self:end;min-height:40px!important;padding:8px 0!important;margin:0!important;border:0!important;border-bottom:0!important;background:transparent!important;color:#171717!important;font:900 11px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.07em!important;gap:16px!important;}
+      #price .pf-action svg{width:17px!important;height:17px!important;color:currentColor!important;stroke-width:2.6!important;stroke-linecap:square!important;stroke-linejoin:miter!important;}
       #price .price-feature:hover .pf-action{color:#ed082c!important;}
       #price .price-feature:hover .pf-preview-more{color:#ed082c;}
       @media(max-width:600px){
