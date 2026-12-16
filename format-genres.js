@@ -115,6 +115,81 @@
   });
   close.addEventListener('click',shut);
   dialog.addEventListener('click',e=>{if(e.target===dialog)shut()});
+  // Open the existing artist portfolio over the current format, preserving its scroll position.
+  // Normal links remain available to search engines and for opening in another tab.
+  if(['/raus/','/show/','/nomera/'].includes(location.pathname)){
+    const portfolio=document.createElement('dialog');
+    portfolio.className='format-artist-portfolio';
+    portfolio.setAttribute('aria-label','Карточка артиста');
+    const frame=document.createElement('iframe');
+    frame.title='Фото, видео и стоимость артиста';
+    frame.setAttribute('allow','autoplay; fullscreen');
+    const fallback=document.createElement('button');
+    fallback.type='button';
+    fallback.className='format-artist-portfolio-close';
+    fallback.setAttribute('aria-label','Закрыть карточку артиста');
+    fallback.textContent='×';
+    portfolio.append(frame,fallback);
+    document.body.append(portfolio);
+    const style=document.createElement('style');
+    style.textContent='.format-artist-portfolio{border:0;padding:0;margin:auto;width:100vw;max-width:none;height:100dvh;max-height:none;overflow:hidden;background:transparent;color:white}.format-artist-portfolio::backdrop{background:rgba(9,8,13,.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}.format-artist-portfolio iframe{display:block;width:100%;height:100%;border:0;background:transparent}.format-artist-portfolio-close{position:absolute;top:10px;right:10px;z-index:5;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff50;background:#292831;color:#fff;font-size:27px;cursor:pointer}.format-artist-portfolio-close[hidden]{display:none}';
+    document.head.append(style);
+    let previous=null,oldOverflow='';
+    const closePortfolio=()=>{if(portfolio.open)portfolio.close();};
+    fallback.addEventListener('click',closePortfolio);
+    portfolio.addEventListener('close',()=>{
+      frame.src='about:blank';
+      document.documentElement.style.overflow=oldOverflow;
+      previous?.focus({preventScroll:true});
+    });
+    frame.addEventListener('load',()=>{
+      if(!portfolio.open)return;
+      try{
+        const doc=frame.contentDocument;
+        const artist=doc?.querySelector('.artist-dialog');
+        if(!artist){fallback.hidden=false;return;}
+        const innerStyle=doc.createElement('style');
+        innerStyle.textContent='html,body{background:transparent!important}.artist-back-link{display:none!important}.preview-stage{background:transparent!important}';
+        doc.head.append(innerStyle);
+        const x=doc.querySelector('.artist-close');
+        if(x){
+          x.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();closePortfolio();},true);
+          fallback.hidden=true;
+        }
+        doc.addEventListener('keydown',e=>{
+          if(e.key==='Escape'&&!doc.querySelector('dialog[open]')&&!doc.querySelector('#request-overlay:not([hidden])'))closePortfolio();
+        });
+        doc.querySelector('.preview-stage')?.addEventListener('click',e=>{if(e.target===e.currentTarget)closePortfolio()});
+      }catch(_){fallback.hidden=false;}
+    });
+    const onArtistClick=e=>{
+      const card=e.target.closest('a.format-genre');
+      if(!card||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!slugFromCard(card)||typeof portfolio.showModal!=='function')return;
+      e.preventDefault();
+      previous=card;
+      oldOverflow=document.documentElement.style.overflow;
+      fallback.hidden=false;
+      portfolio.showModal();
+      document.documentElement.style.overflow='hidden';
+      frame.src=card.href;
+    };
+    track.addEventListener('click',onArtistClick);
+    grid.addEventListener('click',onArtistClick);
+  }
+  // Match the homepage arrow using the same drawn path.
+  if(['/raus/','/show/','/nomera/'].includes(location.pathname)){
+    const arrow=open.querySelector('svg');
+    if(arrow){
+      arrow.setAttribute('fill','none');
+      arrow.setAttribute('stroke','currentColor');
+      arrow.setAttribute('stroke-linecap','round');
+      arrow.setAttribute('stroke-linejoin','round');
+      arrow.querySelector('path')?.setAttribute('d','M7 17 17 7M8 7h9v9');
+      const label=[...open.childNodes].find(n=>n.nodeType===Node.TEXT_NODE);
+      if(label)label.textContent='Все жанры ';
+    }
+    open.classList.add('format-genres-home-link');
+  }
   // Sync actual homepage order and CMS-backed hero photos without delaying links.
   fetch('/format-home-genres.json',{cache:'no-store'})
     .then(r=>{if(!r.ok)throw Error('genre feed unavailable');return r.json()})
