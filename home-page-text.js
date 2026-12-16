@@ -57,7 +57,19 @@
           text(card.querySelector('.format-image-title span'),row.title);
           text(card.querySelector('strong'),row.subtitle);
           text(card.querySelector('p'),row.description);
-          text(card.querySelector('button.format-more'),row.button);
+          const button=card.querySelector('button.format-more');
+          if(button && typeof row.button==='string'){
+            const label=row.button.replace(/\s*↗[\uFE0E\uFE0F]?\s*$/u,'').trim();
+            const ns='http://www.w3.org/2000/svg';
+            const arrow=document.createElementNS(ns,'svg');
+            for(const [key,value] of Object.entries({viewBox:'0 0 24 24',width:'16',height:'16',fill:'none',stroke:'currentColor','stroke-width':'2.2','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true'}))arrow.setAttribute(key,value);
+            arrow.style.verticalAlign='-.18em';
+            arrow.style.marginLeft='4px';
+            const line=document.createElementNS(ns,'path');
+            line.setAttribute('d','M7 17 17 7M8 7h9v9');
+            arrow.append(line);
+            button.replaceChildren(document.createTextNode(label+' '),arrow);
+          }
           text(card.querySelector('.duration b'),row.duration);
         });
       }
