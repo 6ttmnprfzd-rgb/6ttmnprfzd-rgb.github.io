@@ -1536,4 +1536,27 @@ html.artist-dialog-pointer-safe .club-pointer {display:none!important}
  if(artist)artist.addEventListener('close',close);
  window.addEventListener('resize',()=>{if(innerWidth>650)close()});
 })();
-</script></body></html>
+</script>
+<style id="desktop-home-polish-20261216">
+@media(min-width:851px) {
+  #costumes-preview > .container{box-sizing:border-box;max-width:1160px;width:100%;margin-inline:auto;padding-inline:clamp(32px,5vw,64px)}
+  #costumes-preview #costumes-preview-title{font-size:clamp(33px,4vw,55px);white-space:nowrap}
+  #costumes-preview #costumes-preview-title br{display:none}
+  #costumes-preview .costumes-preview-card{flex-basis:calc((100% - 48px)/4.3)}
+  #price #open-price{grid-template-columns:minmax(0,1fr)!important;row-gap:12px!important}
+  #price #open-price .pf-preview{grid-column:1/-1!important;grid-row:auto!important}
+  #price #open-price .pf-preview-more{display:none!important}
+  #price #open-price .pf-action{grid-column:1/-1!important;grid-row:auto!important;justify-self:center!important;align-self:center!important;min-height:0!important;margin:14px 0 0!important;padding:10px 0 12px!important;border:0!important;border-bottom:1px solid #ed082c!important;font:800 16px/1.2 Arial,Helvetica,sans-serif!important;letter-spacing:.025em!important;color:#171717!important;gap:12px!important}
+  #price #open-price .pf-action svg{width:16px!important;height:16px!important;color:#ed082c!important;transform:rotate(-135deg);stroke-width:1.8!important}
+}
+@media(hover:hover) and (pointer:fine){
+  html.club-cursor-active:has(:is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden]))) .club-pointer{display:none!important}
+  html.club-cursor-active:has(:is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden]))),
+  html.club-cursor-active:has(:is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden]))) body,
+  html.club-cursor-active :is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden])),
+  html.club-cursor-active :is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden])) *{cursor:default!important}
+  html.club-cursor-active :is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden])) :is(a,button,[role="button"],summary),
+  html.club-cursor-active :is(#costumes-catalog-dialog[open],#wc-contact-overlay:not([hidden])) :is(a,button,[role="button"],summary) *{cursor:pointer!important}
+}
+</style>
+</body></html>
