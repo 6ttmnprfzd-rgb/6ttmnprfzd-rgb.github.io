@@ -117,7 +117,7 @@
   dialog.addEventListener('click',e=>{if(e.target===dialog)shut()});
   // Open the existing artist portfolio over the current format, preserving its scroll position.
   // Normal links remain available to search engines and for opening in another tab.
-  if(['/raus/','/show/','/nomera/'].includes(location.pathname)){
+  if(['/raus/','/show/','/nomera/','/novogodniy-korporativ/'].includes(location.pathname)){
     const portfolio=document.createElement('dialog');
     portfolio.className='format-artist-portfolio';
     portfolio.setAttribute('aria-label','Карточка артиста');
@@ -186,7 +186,7 @@
     grid.addEventListener('click',onArtistClick);
   }
   // Match the homepage arrow using the same drawn path.
-  if(['/raus/','/show/','/nomera/'].includes(location.pathname)){
+  if(['/raus/','/show/','/nomera/','/novogodniy-korporativ/'].includes(location.pathname)){
     const arrow=open.querySelector('svg');
     if(arrow){
       arrow.setAttribute('fill','none');
