@@ -149,13 +149,22 @@
         const artist=doc?.querySelector('.artist-dialog');
         if(!artist){fallback.hidden=false;return;}
         const innerStyle=doc.createElement('style');
-        innerStyle.textContent='html,body{background:transparent!important}.artist-back-link{display:none!important}.preview-stage{background:transparent!important}';
+        innerStyle.textContent='html,body{background:transparent!important}.artist-back-link,.artist-seo-details{display:none!important}.preview-stage{background:transparent!important}';
         doc.head.append(innerStyle);
         const x=doc.querySelector('.artist-close');
         if(x){
           x.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();closePortfolio();},true);
           fallback.hidden=true;
         }
+        // Keep the gallery action in the parent format page, not in a nested homepage.
+        doc.querySelector('#stilts-gallery-link')?.addEventListener('click',e=>{
+          const opener=document.querySelector('a[href="/#gallery"]');
+          if(!opener)return;
+          e.preventDefault();e.stopImmediatePropagation();
+          closePortfolio();
+          if(dialog.open)shut();
+          opener.click();
+        },true);
         doc.addEventListener('keydown',e=>{
           if(e.key==='Escape'&&!doc.querySelector('dialog[open]')&&!doc.querySelector('#request-overlay:not([hidden])'))closePortfolio();
         });
