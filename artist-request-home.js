@@ -1579,3 +1579,27 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.head.appendChild(script);
 })();
 
+
+/* Format cards: use the site's line arrow, never the iOS emoji glyph. */
+document.addEventListener('DOMContentLoaded',()=>{
+  const ns='http://www.w3.org/2000/svg';
+  document.querySelectorAll('#formats button.format-more').forEach(button=>{
+    const label=button.textContent.replace(/\s*↗\uFE0F?\s*$/u,'').trim();
+    const arrow=document.createElementNS(ns,'svg');
+    arrow.setAttribute('viewBox','0 0 24 24');
+    arrow.setAttribute('width','16');
+    arrow.setAttribute('height','16');
+    arrow.setAttribute('fill','none');
+    arrow.setAttribute('stroke','currentColor');
+    arrow.setAttribute('stroke-width','2.2');
+    arrow.setAttribute('stroke-linecap','round');
+    arrow.setAttribute('stroke-linejoin','round');
+    arrow.setAttribute('aria-hidden','true');
+    arrow.style.verticalAlign='-0.18em';
+    arrow.style.marginLeft='4px';
+    const line=document.createElementNS(ns,'path');
+    line.setAttribute('d','M7 17 17 7M8 7h9v9');
+    arrow.append(line);
+    button.replaceChildren(document.createTextNode(label+' '),arrow);
+  });
+});
