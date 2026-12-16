@@ -52,7 +52,7 @@ function ready(){
   section.setAttribute('aria-labelledby','costumes-preview-title');
   section.innerHTML='<div class="container">'
     +'<div class="eyebrow">03</div>'
-    +'<div class="section-heading"><h2 id="costumes-preview-title">КОСТЮМЫ<br>И ОБРАЗЫ</h2></div>'
+    +'<div class="section-heading"><h2 id="costumes-preview-title">КОСТЮМЫ<br> И ОБРАЗЫ</h2></div>'
     +'<div class="costumes-preview-carousel">'
     +'<div class="costumes-preview-grid" id="costumes-preview-grid" role="region" aria-label="Костюмы, листайте вправо или влево" tabindex="0"></div>'
     +'<button class="costumes-preview-prev" type="button" aria-label="Предыдущие костюмы" hidden>'+arrow+'</button>'
