@@ -75,10 +75,10 @@ section('<section class="section" id="gallery">','<section class="section" id="p
 });
 section('<section class="section" id="price"','<section class="section contact contact-finale" id="contacts">',s=>{
   const d=data.price;
-  s=one(s,/(<span class="pf-meta">)([\s\S]*?)(<\/span>)/,escape(d.eyebrow),'price eyebrow');
+  if(s.includes('<span class="pf-meta">'))s=one(s,/(<span class="pf-meta">)([\s\S]*?)(<\/span>)/,escape(d.eyebrow),'price eyebrow');
   s=one(s,/(<span class="pf-title">)([\s\S]*?)(<\/span>)/,escape(d.title),'price title');
   s=one(s,/(<span class="pf-sub">)([\s\S]*?)(<\/span>)/,escape(d.subtitle),'price subtitle');
-  s=one(s,/(<span class="pf-action">)([\s\S]*?)(<span aria-hidden="true">)/,escape(d.button)+' ','price button');
+  s=one(s,/(<span class="pf-action">)([\s\S]*?)(<svg\b|<span aria-hidden="true">)/,escape(d.button)+' ','price button');
   return s;
 });
 section('<section class="section contact contact-finale" id="contacts">','</main>',s=>{
