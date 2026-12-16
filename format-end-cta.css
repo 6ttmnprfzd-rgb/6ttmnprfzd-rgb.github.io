@@ -201,3 +201,104 @@ section.end-cta.format-end-cta{
       rgba(15,20,28,.15) 100%)!important;
   }
 }
+
+/* Match the homepage finale on the three regular format pages only.
+   Keep the separate New Year design and all CMS photo settings intact. */
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]){
+  align-items:flex-start!important;
+  min-height:680px;
+}
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+  align-self:flex-start!important;
+  padding-top:75px!important;
+  padding-bottom:75px!important;
+  text-align:left;
+}
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner p.kicker{
+  display:none!important;
+}
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+  line-height:.96;
+  text-wrap:initial;
+  margin:0 0 16px;
+}
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+  margin:20px 0 25px!important;
+  line-height:1.5;
+}
+section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{
+  margin-top:20px;
+}
+@media(min-width:851px){
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+    max-width:min(48%,590px);
+    font-size:clamp(40px,4.35vw,69px);
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+    max-width:min(48%,490px);
+    font-size:clamp(15px,1.4vw,18px);
+  }
+}
+@media(max-width:850px){
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]){
+    display:flex!important;
+    flex-direction:column!important;
+    min-height:0!important;
+    background:#171315!important;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"])::before{
+    display:none!important;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+    order:0;
+    width:100%;
+    padding:48px 22px 42px!important;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture,
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > img.end-cta-photo{
+    position:relative!important;
+    order:1;
+    display:block;
+    width:100%;
+    overflow:hidden;
+    line-height:0;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-photo{
+    position:relative!important;
+    inset:auto!important;
+    display:block;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    max-width:none!important;
+    object-fit:contain!important;
+    object-position:center!important;
+    transform:none!important;
+    z-index:0;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) > picture::after{
+    content:"";
+    position:absolute;
+    inset:0 0 auto;
+    height:22%;
+    background:linear-gradient(to bottom,#171315,transparent);
+    pointer-events:none;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) h2{
+    max-width:100%;
+    font-size:clamp(35px,9vw,48px);
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-description{
+    font-size:15px;
+  }
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .end-cta-contacts{
+    font-size:12px;
+    gap:10px 16px;
+  }
+}
+@media(max-width:520px){
+  section.end-cta.format-end-cta:is([data-photo-field="raus_end_photo"],[data-photo-field="show_end_photo"],[data-photo-field="nomera_end_photo"]) .inner{
+    padding-top:42px!important;
+    padding-bottom:35px!important;
+  }
+}
