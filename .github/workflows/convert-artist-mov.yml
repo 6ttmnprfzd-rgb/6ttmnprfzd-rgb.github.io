@@ -1,11 +1,13 @@
 name: Create compatible desktop videos for artist pages
 on:
   push:
+    branches: [main]
     paths:
-      - .github/workflows/convert-artist-mov.yml
+      - artist-media.json
   workflow_dispatch:
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: convert-artist-video
   cancel-in-progress: false
@@ -17,6 +19,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: true
+          ref: main
+          fetch-depth: 0
       - name: Install a small FFmpeg build
         shell: bash
         run: |
@@ -24,9 +28,12 @@ jobs:
           /tmp/artist-video-tools/bin/pip install --quiet imageio-ffmpeg
       - name: Convert MOV media and update artist pages
         shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           /tmp/artist-video-tools/bin/python - <<'PY'
-          import json,re,subprocess
+          import json,re,subprocess,os
           from pathlib import Path
           import imageio_ffmpeg
           exe=imageio_ffmpeg.get_ffmpeg_exe()
@@ -35,6 +42,10 @@ jobs:
           converted,failed=[],[]
           priority=("hodulisty","zhonglery","akrobaty","mimy")
           keys=list(priority)+[key for key in data if key not in priority]
+          # An automatic run touches only videos changed in the CMS save.
+          if os.environ.get('EVENT_NAME')=='push':
+            previous=json.loads(subprocess.check_output(['git','show',os.environ['BEFORE_SHA']+':artist-media.json'],text=True))
+            keys=[key for key in keys if data.get(key,{}).get('video')!=previous.get(key,{}).get('video')]
           for slug in keys:
             entry=data.get(slug,{})
             old=entry.get("video","")
@@ -78,7 +89,7 @@ jobs:
           # Publish the already uploaded Mikromag revision without replacing other artists.
           source=Path("images/Welcirc_Micro_Revised.mov")
           destination=Path("videos/Welcirc_Micro_Revised-browser.mp4")
-          if source.is_file() and data.get("mikromag",{}).get("video")!=destination.as_posix():
+          if os.environ.get('EVENT_NAME')!='push' and source.is_file() and data.get("mikromag",{}).get("video")!=destination.as_posix():
             try:
               destination.parent.mkdir(parents=True,exist_ok=True)
               cmd=[exe,"-nostdin","-hide_banner","-loglevel","error","-y",
@@ -113,6 +124,7 @@ jobs:
           print("FAILED:",failed,flush=True)
           PY
       - name: Publish compatible files to GitHub
+        id: publish
         shell: bash
         run: |
           if [[ -n "$(git status --porcelain artist-media.json */index.html videos/)" ]]; then
@@ -122,6 +134,13 @@ jobs:
             git commit -m "Видео артистов: совместимые MP4 для компьютеров"
             git pull --rebase origin main
             git push origin HEAD:main
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
           else
             echo "No converted files to publish"
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
           fi
+      - name: Request Pages rebuild after conversion
+        if: steps.publish.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"
