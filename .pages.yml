@@ -1911,3 +1911,6 @@ content:
             options:
               media: images
 
+
+settings:
+  cache: true
